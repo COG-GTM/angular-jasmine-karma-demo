@@ -53,7 +53,7 @@ describe('ItemsComponent: testing sorting functionality', () => {
       const itemNames = component.items.map(item => item.name);
 
       // Assert
-      expect(itemNames).toEqual(['foo', 'mario', 'luigi', 'apple', 'banana']);
+      expect(itemNames).toEqual(['Capital IQ Pro', 'RatingsDirect', 'S&P 500 Index Data', 'Platts Dated Brent', 'ESG Scores']);
     });
   });
 
@@ -69,8 +69,8 @@ describe('ItemsComponent: testing sorting functionality', () => {
       // Assert
       expect(component.sortBy).toBe('name');
       expect(component.sortOrder).toBe('asc');
-      expect(component.items[0].name).toBe('apple');
-      expect(component.items[component.items.length - 1].name).toBe('mario');
+      expect(component.items[0].name).toBe('Capital IQ Pro');
+      expect(component.items[component.items.length - 1].name).toBe('S&P 500 Index Data');
     });
 
     it('should sort items by name in descending order when toggled', () => {
@@ -84,8 +84,8 @@ describe('ItemsComponent: testing sorting functionality', () => {
       // Assert
       expect(component.sortBy).toBe('name');
       expect(component.sortOrder).toBe('desc');
-      expect(component.items[0].name).toBe('mario');
-      expect(component.items[component.items.length - 1].name).toBe('apple');
+      expect(component.items[0].name).toBe('S&P 500 Index Data');
+      expect(component.items[component.items.length - 1].name).toBe('Capital IQ Pro');
     });
   });
 
@@ -100,9 +100,9 @@ describe('ItemsComponent: testing sorting functionality', () => {
       // Assert
       expect(component.sortBy).toBe('description');
       expect(component.sortOrder).toBe('asc');
-      expect(component.items[0].description).toBe('bar');
-      expect(component.items[1].description).toBe('bross');
-      expect(component.items[component.items.length - 1].description).toBe('fruit');
+      expect(component.items[0].description).toBe('Commodity Insights');
+      expect(component.items[1].description).toBe('Dow Jones Indices');
+      expect(component.items[component.items.length - 1].description).toBe('Ratings');
     });
 
     it('should sort items by description in descending order when toggled', () => {
@@ -116,8 +116,8 @@ describe('ItemsComponent: testing sorting functionality', () => {
       // Assert
       expect(component.sortBy).toBe('description');
       expect(component.sortOrder).toBe('desc');
-      expect(component.items[0].description).toBe('fruit');
-      expect(component.items[component.items.length - 1].description).toBe('bar');
+      expect(component.items[0].description).toBe('Ratings');
+      expect(component.items[component.items.length - 1].description).toBe('Commodity Insights');
     });
   });
 
@@ -133,9 +133,9 @@ describe('ItemsComponent: testing sorting functionality', () => {
       expect(component.sortBy).toBe('price');
       expect(component.sortOrder).toBe('asc');
       // prices are strings, so they sort lexicographically
-      expect(component.items[0].price).toBe('123');
-      expect(component.items[1].price).toBe('456');
-      expect(component.items[component.items.length - 1].price).toBe('99');
+      expect(component.items[0].price).toBe('18500');
+      expect(component.items[1].price).toBe('24000');
+      expect(component.items[component.items.length - 1].price).toBe('9900');
     });
 
     it('should sort items by price in descending order when toggled', () => {
@@ -149,8 +149,8 @@ describe('ItemsComponent: testing sorting functionality', () => {
       // Assert
       expect(component.sortBy).toBe('price');
       expect(component.sortOrder).toBe('desc');
-      expect(component.items[0].price).toBe('99');
-      expect(component.items[component.items.length - 1].price).toBe('123');
+      expect(component.items[0].price).toBe('9900');
+      expect(component.items[component.items.length - 1].price).toBe('18500');
     });
   });
 
@@ -253,21 +253,21 @@ describe('ItemsComponent: testing sorting functionality', () => {
 
     it('should handle single item array', () => {
       // Arrange
-      component.items = [{ name: 'single', description: 'item', price: '100' }];
+      component.items = [{ name: 'Capital IQ Pro', description: 'Market Intelligence', price: '24000' }];
 
       // Act
       component.sortItems('name');
 
       // Assert
       expect(component.items.length).toBe(1);
-      expect(component.items[0].name).toBe('single');
+      expect(component.items[0].name).toBe('Capital IQ Pro');
     });
 
     it('should handle items with same sort field values', () => {
       // Arrange
       component.items = [
-        { name: 'item1', description: 'same', price: '100' },
-        { name: 'item2', description: 'same', price: '200' }
+        { name: 'Capital IQ Pro', description: 'Market Intelligence', price: '24000' },
+        { name: 'ESG Scores', description: 'Market Intelligence', price: '4500' }
       ];
 
       // Act
@@ -277,16 +277,16 @@ describe('ItemsComponent: testing sorting functionality', () => {
       expect(component.sortBy).toBe('description');
       expect(component.sortOrder).toBe('asc');
       expect(component.items.length).toBe(2);
-      expect(component.items[0].description).toBe('same');
-      expect(component.items[1].description).toBe('same');
+      expect(component.items[0].description).toBe('Market Intelligence');
+      expect(component.items[1].description).toBe('Market Intelligence');
     });
 
     it('should handle price as string comparison correctly', () => {
       // Arrange
       component.items = [
-        { name: 'a', description: 'desc', price: '9' },
-        { name: 'b', description: 'desc', price: '100' },
-        { name: 'c', description: 'desc', price: '50' }
+        { name: 'S&P 500 Index Data', description: 'Dow Jones Indices', price: '9' },
+        { name: 'Capital IQ Pro', description: 'Market Intelligence', price: '100' },
+        { name: 'ESG Scores', description: 'Market Intelligence', price: '50' }
       ];
 
       // Act

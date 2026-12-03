@@ -1,2 +1,41 @@
-<span>{{ title }} app is running!</span>
-<router-outlet></router-outlet>
+<header class="sp-header">
+  <div class="sp-container sp-header__top">
+    <a class="sp-header__logo" routerLink="/shop">
+      <img src="assets/sp-global-logo.png" alt="S&P Global">
+    </a>
+    <a class="sp-header__explore" href="#"><mat-icon>apps</mat-icon>Explore S&amp;P Global</a>
+    <nav class="sp-header__util" aria-label="Utility">
+      <a href="#"><mat-icon>search</mat-icon>Search</a>
+      <a href="#"><mat-icon>language</mat-icon>EN</a>
+      <a href="#">Support</a>
+    </nav>
+  </div>
+  <div class="sp-header__band">
+    <nav class="sp-container sp-header__nav" aria-label="Main">
+      <a class="sp-nav-item" routerLink="/shop" routerLinkActive="active">Find Products ▾</a>
+      <a class="sp-nav-item" href="#">Research &amp; Insights ▾</a>
+      <a class="sp-nav-item" routerLink="/users" routerLinkActive="active">Who We Are ▾</a>
+      <a class="sp-btn" href="#">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="sp-footer">
+  <div class="sp-container">
+    <div class="sp-footer__cols">
+      <div><h3>S&amp;P Global Market Intelligence</h3><p>Data, analytics and research</p></div>
+      <div><h3>S&amp;P Global Ratings</h3><p>Credit ratings and research</p></div>
+      <div><h3>S&amp;P Global Energy</h3><p>Commodity and energy insights</p></div>
+      <div><h3>S&amp;P Dow Jones Indices</h3><p>Index solutions</p></div>
+      <div><h3>S&amp;P Global Mobility</h3><p>Automotive intelligence</p></div>
+    </div>
+    <div class="sp-footer__bottom">
+      <span><strong>© 2026 S&amp;P Global. Essential Intelligence.</strong></span>
+      <span class="sp-footer__demo">Demo only, not affiliated with S&amp;P Global. Build: {{ title }}</span>
+    </div>
+  </div>
+</footer>

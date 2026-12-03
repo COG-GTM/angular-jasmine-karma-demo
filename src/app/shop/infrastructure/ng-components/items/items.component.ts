@@ -8,11 +8,11 @@ import { Item } from '../../../domain/item.model';
 })
 export class ItemsComponent implements OnInit {
   items: Item[] = [
-    { name: 'foo', description: 'bar', price: '123' },
-    { name: 'mario', description: 'bross', price: '456' },
-    { name: 'luigi', description: 'bross', price: '789' },
-    { name: 'apple', description: 'fruit', price: '99' },
-    { name: 'banana', description: 'fruit', price: '59' }
+    { name: 'Capital IQ Pro', description: 'Market Intelligence', price: '24000' },
+    { name: 'RatingsDirect', description: 'Ratings', price: '18500' },
+    { name: 'S&P 500 Index Data', description: 'Dow Jones Indices', price: '9900' },
+    { name: 'Platts Dated Brent', description: 'Commodity Insights', price: '32000' },
+    { name: 'ESG Scores', description: 'Market Intelligence', price: '4500' }
   ];
 
   sortBy: string = 'name';

@@ -33,7 +33,7 @@ describe('UsersComponent: testing calling a service from a component.', () => {
       Here we could also test the data structure thar we receibe from backend; for this test
       I've only added a string, but I could add objects with more fields.
        */
-      const users = ['foo', 'bar', 'mario'];
+      const users = ['Leanne Graham', 'Ervin Howell', 'Clementine Bauch'];
       /* params:
       1 service to spy
       2 method to replace with the spy */
@@ -56,22 +56,22 @@ describe('UsersComponent: testing calling a service from a component.', () => {
 
    it('getUsers() should log to console when called', () => {
       spyOn(console, 'info');
-      const users = ['foo', 'bar'];
+      const users = ['Leanne Graham', 'Ervin Howell'];
       spyOn(component.usersServices, 'getUsers').and.returnValue(of({users: users}));
       
       component.getUsers();
       expect(console.info).toHaveBeenCalledWith('getUsers');
    });
 
-   it('should render users works text', () => {
+   it('should render the Leaders heading', () => {
       const compiled = fixture.nativeElement as HTMLElement;
-      expect(compiled.textContent).toContain('users works!');
+      expect(compiled.querySelector('h2')?.textContent).toContain('Leaders');
    });
 
-   it('should have a Get Users button', () => {
+   it('should have a Get Leaders button', () => {
       const button = fixture.debugElement.query(By.css('button')).nativeElement;
       expect(button).toBeTruthy();
-      expect(button.textContent).toContain('Get Users');
+      expect(button.textContent).toContain('Get Leaders');
    });
 
    it('should call getUsers when button is clicked', () => {
@@ -86,14 +86,14 @@ describe('UsersComponent: testing calling a service from a component.', () => {
    });
 
    it('should render user list when users are loaded', () => {
-      const users = [{name: 'User1'}, {name: 'User2'}];
+      const users = [{name: 'Leanne Graham'}, {name: 'Ervin Howell'}];
       spyOn(component.usersServices, 'getUsers').and.returnValue(of(users));
       
       component.getUsers();
       fixture.detectChanges();
       
       const compiled = fixture.nativeElement as HTMLElement;
-      expect(compiled.textContent).toContain('User1');
-      expect(compiled.textContent).toContain('User2');
+      expect(compiled.textContent).toContain('Leanne Graham');
+      expect(compiled.textContent).toContain('Ervin Howell');
    });
 });

@@ -55,69 +55,69 @@ describe('ItemComponent: testing basic component creation', () => {
 
    // Test for @Input properties - name
    it('should accept name input', () => {
-      component.name = 'Test Item';
+      component.name = 'Capital IQ Pro';
       fixture.detectChanges();
-      expect(component.name).toEqual('Test Item');
+      expect(component.name).toEqual('Capital IQ Pro');
    });
 
    // Test for @Input properties - description
    it('should accept description input', () => {
-      component.description = 'Test Description';
+      component.description = 'Market Intelligence';
       fixture.detectChanges();
-      expect(component.description).toEqual('Test Description');
+      expect(component.description).toEqual('Market Intelligence');
    });
 
    // Test for @Input properties - price
    it('should accept price input', () => {
-      component.price = '100';
+      component.price = '24000';
       fixture.detectChanges();
-      expect(component.price).toEqual('100');
+      expect(component.price).toEqual('24000');
    });
 
    // Test for the like() method
    it('should call like() method', () => {
       spyOn(console, 'info');
-      component.name = 'Test Item';
+      component.name = 'Capital IQ Pro';
       component.like();
-      expect(console.info).toHaveBeenCalledWith('like Test Item');
+      expect(console.info).toHaveBeenCalledWith('like Capital IQ Pro');
    });
 
    // Test for rendering name in the template
    it('should render name in the template', () => {
-      component.name = 'Test Item';
-      component.description = 'Test Description';
-      component.price = '100';
+      component.name = 'Capital IQ Pro';
+      component.description = 'Market Intelligence';
+      component.price = '24000';
       fixture.detectChanges();
       const compiled = fixture.nativeElement as HTMLElement;
-      expect(compiled.textContent).toContain('Test Item');
+      expect(compiled.textContent).toContain('Capital IQ Pro');
    });
 
    // Test for rendering price in the template
    it('should render price in the template', () => {
-      component.name = 'Test Item';
-      component.description = 'Test Description';
-      component.price = '100';
+      component.name = 'Capital IQ Pro';
+      component.description = 'Market Intelligence';
+      component.price = '24000';
       fixture.detectChanges();
       const compiled = fixture.nativeElement as HTMLElement;
-      expect(compiled.textContent).toContain('100 €');
+      expect(compiled.textContent).toContain('24000 €');
    });
 
    // Test for rendering description in the template
    it('should render description in the template', () => {
-      component.name = 'Test Item';
-      component.description = 'Test Description';
-      component.price = '100';
+      component.name = 'Capital IQ Pro';
+      component.description = 'Market Intelligence';
+      component.price = '24000';
       fixture.detectChanges();
       const compiled = fixture.nativeElement as HTMLElement;
-      expect(compiled.textContent).toContain('Test Description');
+      expect(compiled.textContent).toContain('Market Intelligence');
    });
 
    // Test for like button click
    it('should call like() when like button is clicked', () => {
       spyOn(component, 'like');
-      component.name = 'Test Item';
-      component.description = 'Test Description';
-      component.price = '100';
+      component.name = 'Capital IQ Pro';
+      component.description = 'Market Intelligence';
+      component.price = '24000';
       fixture.detectChanges();
       
       const likeButton = fixture.debugElement.query(By.css('button')).nativeElement;

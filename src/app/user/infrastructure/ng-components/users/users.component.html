@@ -1,7 +1,17 @@
-<p>users works!</p>
-<button type="button" mat-raised-button color="warn" (click)="getUsers()">Get Users</button>
-<div>
-    <ul>
-        <li *ngFor="let user of users">{{ user.name }}</li>
-    </ul>
+<div class="sp-container leaders">
+    <div class="sp-page-head">
+        <span class="sp-eyebrow">Who We Are</span>
+        <h2 class="sp-h1">Leaders</h2>
+        <p class="sp-lead">Meet the people who deliver Essential Intelligence across S&amp;P Global.</p>
+    </div>
+    <button type="button" mat-raised-button color="warn" (click)="getUsers()">Get Leaders</button>
+    <div>
+        <ul class="leaders-list">
+            <li *ngFor="let user of users; let i = index">
+                <span class="leader-name">{{ user.name }}</span>
+                <span class="leader-title">{{ roles[i % roles.length].title }}</span>
+                <span class="sp-meta" *ngIf="user.address">{{ roles[i % roles.length].division }} — {{ user.address?.city }}</span>
+            </li>
+        </ul>
+    </div>
 </div>

@@ -50,9 +50,9 @@ describe('UsersServices', () => {
     it('should return users data on successful response', () => {
       // Arrange
       const mockUsers = [
-        { id: 1, name: 'Leanne Graham', email: 'leanne@example.com' },
-        { id: 2, name: 'Ervin Howell', email: 'ervin@example.com' },
-        { id: 3, name: 'Clementine Bauch', email: 'clementine@example.com' }
+        { id: 1, name: 'Leanne Graham', email: 'Sincere@april.biz' },
+        { id: 2, name: 'Ervin Howell', email: 'Shanna@melissa.tv' },
+        { id: 3, name: 'Clementine Bauch', email: 'Nathan@yesenia.net' }
       ];
 
       // Act
@@ -206,8 +206,8 @@ describe('UsersServices', () => {
 
     it('should handle multiple concurrent requests', () => {
       // Arrange
-      const mockUsers1 = [{ id: 1, name: 'User 1' }];
-      const mockUsers2 = [{ id: 2, name: 'User 2' }];
+      const mockUsers1 = [{ id: 1, name: 'Leanne Graham' }];
+      const mockUsers2 = [{ id: 2, name: 'Ervin Howell' }];
       let responseCount = 0;
 
       // Act

@@ -19,7 +19,7 @@ describe('ItemDetailComponent: testing @Input from parent', () => {
       component = fixture.componentInstance;
 
       // pretend that it was wired to something that supplied an Item
-      itemInput = { 'name': 'foo', 'description': 'bar', 'price': '33' };
+      itemInput = { 'name': 'RatingsDirect', 'description': 'Ratings', 'price': '18500' };
       component.item = itemInput;
 
       // trigger initial data binding
@@ -55,16 +55,16 @@ describe('ItemDetailComponent: testing @Input from parent', () => {
    });
 
    it('should accept item with different values', () => {
-      const newItem = { 'name': 'new item', 'description': 'new description', 'price': '99' };
+      const newItem = { 'name': 'Platts Dated Brent', 'description': 'Commodity Insights', 'price': '32000' };
       component.item = newItem;
       fixture.detectChanges();
-      expect(component.item.name).toEqual('new item');
-      expect(component.item.description).toEqual('new description');
-      expect(component.item.price).toEqual('99');
+      expect(component.item.name).toEqual('Platts Dated Brent');
+      expect(component.item.description).toEqual('Commodity Insights');
+      expect(component.item.price).toEqual('32000');
    });
 
-   it('should render item-detail works text', () => {
+   it('should render the Product details text', () => {
       const compiled = fixture.nativeElement as HTMLElement;
-      expect(compiled.textContent).toContain('item-detail works!');
+      expect(compiled.textContent).toContain('Product details');
    });
 });

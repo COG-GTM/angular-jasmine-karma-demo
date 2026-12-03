@@ -1,16 +1,16 @@
-<p>add-item works!</p>
+<p>Add a product</p>
 <form [formGroup]="form">
    <mat-form-field appearance="fill">      
-      <mat-label>name</mat-label>
-      <input matInput placeholder="name" formControlName="name">
+      <mat-label>Product name</mat-label>
+      <input matInput placeholder="Product name" formControlName="name">
    </mat-form-field>
    <mat-form-field appearance="fill">      
-      <mat-label>description</mat-label>
-      <input matInput placeholder="description" formControlName="description">
+      <mat-label>Division</mat-label>
+      <input matInput placeholder="Division" formControlName="description">
    </mat-form-field>
    <mat-form-field appearance="fill">      
-      <mat-label>price</mat-label>
-      <input matInput placeholder="price" formControlName="price">
+      <mat-label>Annual price</mat-label>
+      <input matInput placeholder="Annual price" formControlName="price">
    </mat-form-field>
    <button [disabled]="form.invalid" type="button" mat-raised-button color="warn" (click)="saveItem()"><mat-icon>save</mat-icon> Save</button>
 </form>
