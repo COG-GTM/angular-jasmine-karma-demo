@@ -42,6 +42,8 @@ jobs:
             echo "::warning::Baseline $BASELINE_SHA is not reachable (for example after a squash merge); parity skipped."
             echo "available=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Remove committed parity results so failed runs cannot upload them
+        run: rm -rf parity/report/screens parity/report/side-by-side parity/report/results.json parity/report/README.md
       - name: Serve baseline on :4000 (Node 14)
         if: steps.baseline.outputs.available == 'true'
         uses: actions/setup-node@v4
@@ -81,7 +83,6 @@ jobs:
         if: steps.baseline.outputs.available == 'true'
         working-directory: parity
         run: |
-          rm -rf report/screens report/side-by-side
           status=0
           npx playwright test || status=$?
           node compose-report.js || status=$?
