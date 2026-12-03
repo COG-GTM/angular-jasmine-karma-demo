@@ -4,6 +4,12 @@ This project was generated with [Angular CLI](https://github.com/angular/angular
 
 <br />
 
+## Requirements
+
+Angular 21 needs Node `^20.19.0 || ^22.12.0 || >=24.0.0`; run `npm ci` first.
+
+<br />
+
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
