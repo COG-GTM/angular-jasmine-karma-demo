@@ -1,13 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersServices } from '../../../application/UsersServices';
 import { MatButton } from '@angular/material/button';
-import { NgFor, NgIf } from '@angular/common';
 
 @Component({
     selector: 'app-users',
     templateUrl: './users.component.html',
     styleUrls: ['./users.component.scss'],
-    imports: [MatButton, NgFor, NgIf]
+    imports: [MatButton]
 })
 export class UsersComponent implements OnInit {
 
