@@ -81,7 +81,7 @@ ${shotRows.join('\n')}
 ## How to run
 
 \`\`\`bash
-# baseline: rebranded Angular 12 with the realistic S&P content (commit d6080c0), Node 14
+# baseline: rebranded Angular 12 at the feat(brand) commit d6080c0, Node 14
 git worktree add ../baseline d6080c0 && (cd ../baseline && nvm use 14 && npm install && npx ng serve --port 4000)
 # upgraded: Angular 21 on this branch, Node ^20.19 || ^22.12 || >=24
 nvm install 20.20.2 && nvm use 20.20.2 && npm ci && npx ng serve --port 4200
