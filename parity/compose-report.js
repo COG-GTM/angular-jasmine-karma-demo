@@ -84,7 +84,7 @@ ${shotRows.join('\n')}
 # baseline: rebranded Angular 12 with the realistic S&P content (commit d6080c0), Node 14
 git worktree add ../baseline d6080c0 && (cd ../baseline && nvm use 14 && npm install && npx ng serve --port 4000)
 # upgraded: Angular 21 on this branch, Node ^20.19 || ^22.12 || >=24
-nvm use 20 && npm ci && npx ng serve --port 4200
+nvm install 20.20.2 && nvm use 20.20.2 && npm ci && npx ng serve --port 4200
 # suite (Node 18+)
 cd parity && npm ci && npx playwright install chromium && npx playwright test && node compose-report.js
 \`\`\`
