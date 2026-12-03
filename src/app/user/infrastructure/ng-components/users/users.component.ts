@@ -1,22 +1,34 @@
-import { Component, OnInit } from '@angular/core';
-import { UsersServices } from '../../application/UsersServices';
+import { Component, inject, signal } from '@angular/core';
+import { UsersServices } from '../../../application/UsersServices';
+import { User } from '../../../domain/user.model';
+import { MatButton } from '@angular/material/button';
 
 @Component({
-   selector: 'app-users',
-   templateUrl: './users.component.html',
-   styleUrls: ['./users.component.scss']
+    selector: 'app-users',
+    templateUrl: './users.component.html',
+    styleUrls: ['./users.component.scss'],
+    imports: [MatButton]
 })
-export class UsersComponent implements OnInit {
+export class UsersComponent {
+   usersServices = inject(UsersServices);
 
-   users:any = [];
+   readonly users = signal<User[]>([]);
 
-   constructor(public usersServices: UsersServices) { }
-
-   ngOnInit(): void {
-   }
+   readonly roles = [
+      { title: 'Head of Credit Research', division: 'S&P Global Ratings' },
+      { title: 'Chief Economist', division: 'S&P Global Market Intelligence' },
+      { title: 'Head of Index Governance', division: 'S&P Dow Jones Indices' },
+      { title: 'Global Head of Oil Pricing, Platts', division: 'S&P Global Energy' },
+      { title: 'Head of ESG Research', division: 'S&P Global Sustainable1' },
+      { title: 'Head of Automotive Forecasting', division: 'S&P Global Mobility' },
+      { title: 'Head of Capital IQ Pro', division: 'S&P Global Market Intelligence' },
+      { title: 'Lead Analyst, Sovereign Ratings', division: 'S&P Global Ratings' },
+      { title: 'Head of Big Picture Research', division: 'S&P Global Market Intelligence' },
+      { title: 'Chief Index Strategist', division: 'S&P Dow Jones Indices' },
+   ];
 
    getUsers() {
       console.info('getUsers');
-      this.usersServices.getUsers().subscribe(users => {this.users = users});
+      this.usersServices.getUsers().subscribe(users => this.users.set(users));
    }
 }

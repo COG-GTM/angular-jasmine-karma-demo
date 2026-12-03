@@ -1,52 +1,44 @@
 .items-container {
-  padding: 20px;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-h2 {
-  margin-bottom: 20px;
-  color: #333;
+  padding-bottom: 48px;
 }
 
 .sort-controls {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 20px;
-  padding: 15px;
-  background-color: #f5f5f5;
-  border-radius: 8px;
+  gap: 12px;
+  margin-bottom: 32px;
+  padding: 16px 20px;
+  background-color: var(--sp-band);
 
   span {
-    font-weight: 600;
-    color: #555;
+    font-weight: 700;
+    color: var(--sp-black);
   }
 }
 
 .sort-btn {
-  padding: 8px 16px;
-  border: 1px solid #ddd;
-  background-color: white;
-  border-radius: 4px;
+  padding: 10px 18px;
+  border: 1px solid var(--sp-line);
+  background-color: #fff;
+  border-radius: 0;
   cursor: pointer;
-  font-size: 14px;
-  transition: all 0.2s ease;
+  font: 700 15px var(--sp-font);
+  color: var(--sp-black);
 
   &:hover {
-    background-color: #e0e0e0;
-    border-color: #ccc;
+    border-color: var(--sp-red);
+    color: var(--sp-red);
   }
 
   &.active {
-    background-color: #1976d2;
-    color: white;
-    border-color: #1976d2;
+    background-color: var(--sp-red);
+    color: #fff;
+    border-color: var(--sp-red);
   }
 }
 
 .items-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
 }

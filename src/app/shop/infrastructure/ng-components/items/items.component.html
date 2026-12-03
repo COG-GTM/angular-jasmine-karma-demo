@@ -1,30 +1,36 @@
-<div class="items-container">
-  <h2>Shop Items</h2>
+<div class="items-container sp-container">
+  <div class="sp-page-head">
+    <span class="sp-eyebrow">Essential Intelligence</span>
+    <h2 class="sp-h1">Featured Products</h2>
+    <p class="sp-lead">We provide Essential Intelligence: a combination of the right data, connected technologies and experts to enable our customers to make decisions with conviction.</p>
+  </div>
 
   <div class="sort-controls">
     <span>Sort by:</span>
-    <button (click)="sortItems('name')" 
-            [class.active]="sortBy === 'name'"
-            class="sort-btn">
-      Name {{ sortBy === 'name' ? (sortOrder === 'asc' ? '↑' : '↓') : '' }}
+    <button (click)="sortItems('name')"
+      [class.active]="sortBy() === 'name'"
+      class="sort-btn">
+      Name {{ sortBy() === 'name' ? (sortOrder() === 'asc' ? '↑' : '↓') : '' }}
     </button>
-    <button (click)="sortItems('description')" 
-            [class.active]="sortBy === 'description'"
-            class="sort-btn">
-      Description {{ sortBy === 'description' ? (sortOrder === 'asc' ? '↑' : '↓') : '' }}
+    <button (click)="sortItems('description')"
+      [class.active]="sortBy() === 'description'"
+      class="sort-btn">
+      Description {{ sortBy() === 'description' ? (sortOrder() === 'asc' ? '↑' : '↓') : '' }}
     </button>
-    <button (click)="sortItems('price')" 
-            [class.active]="sortBy === 'price'"
-            class="sort-btn">
-      Price {{ sortBy === 'price' ? (sortOrder === 'asc' ? '↑' : '↓') : '' }}
+    <button (click)="sortItems('price')"
+      [class.active]="sortBy() === 'price'"
+      class="sort-btn">
+      Price {{ sortBy() === 'price' ? (sortOrder() === 'asc' ? '↑' : '↓') : '' }}
     </button>
   </div>
 
   <div class="items-grid">
-    <app-item *ngFor="let item of items"
-               [name]="item.name"
-               [description]="item.description"
-               [price]="item.price">
-    </app-item>
+    @for (item of items(); track item.name) {
+      <app-item
+        [name]="item.name"
+        [description]="item.description"
+        [price]="item.price">
+      </app-item>
+    }
   </div>
 </div>

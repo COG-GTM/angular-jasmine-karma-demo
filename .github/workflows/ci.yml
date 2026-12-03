@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+env:
+  NG_CLI_ANALYTICS: 'false'
+  # Rebranded Angular 12 app (feat(brand) commit) that the parity suite compares against.
+  BASELINE_SHA: d6080c0
+
+jobs:
+  build-test:
+    name: Build and unit tests (Angular 21)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.12.0
+          cache: npm
+      - run: npm ci
+      - run: npx ng build
+      - run: npx ng test --no-watch --browsers=ChromeHeadless
+
+  parity:
+    name: Parity (Angular 12 baseline vs Angular 21)
+    # BASELINE_SHA lives on the PR branch; after a squash merge it is not reachable from master.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check that the baseline commit is reachable
+        id: baseline
+        run: |
+          if git cat-file -e "$BASELINE_SHA^{commit}" 2>/dev/null; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Baseline $BASELINE_SHA is not reachable (for example after a squash merge); parity skipped."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Remove committed parity results so failed runs cannot upload them
+        run: rm -rf parity/report/screens parity/report/side-by-side parity/report/results.json parity/report/README.md
+      - name: Serve baseline on :4000 (Node 14)
+        if: steps.baseline.outputs.available == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 14
+      - if: steps.baseline.outputs.available == 'true'
+        run: |
+          git worktree add ../baseline "$BASELINE_SHA"
+          cd ../baseline
+          npm install --no-audit --no-fund
+          nohup npx ng serve --port 4000 > ../baseline.log 2>&1 &
+      - name: Serve upgraded on :4200 (Node 22)
+        if: steps.baseline.outputs.available == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.12.0
+          cache: npm
+      - if: steps.baseline.outputs.available == 'true'
+        run: |
+          npm ci
+          nohup npx ng serve --port 4200 > ../upgraded.log 2>&1 &
+      - name: Install Playwright
+        if: steps.baseline.outputs.available == 'true'
+        working-directory: parity
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Wait for both apps
+        if: steps.baseline.outputs.available == 'true'
+        run: |
+          for port in 4000 4200; do
+            for i in $(seq 1 90); do
+              curl -sf -H "Accept: text/html" "http://localhost:$port/shop" > /dev/null && break
+              sleep 2
+            done
+            curl -sf -H "Accept: text/html" "http://localhost:$port/shop" > /dev/null || { cat ../baseline.log ../upgraded.log; exit 1; }
+          done
+      - name: Parity suite
+        if: steps.baseline.outputs.available == 'true'
+        working-directory: parity
+        run: |
+          status=0
+          npx playwright test || status=$?
+          node compose-report.js || status=$?
+          exit $status
+      - if: always() && steps.baseline.outputs.available == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: parity-report
+          path: |
+            parity/report
+            parity/test-results

@@ -1,23 +1,22 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { MatCard, MatCardHeader, MatCardTitle, MatCardContent } from '@angular/material/card';
+import { MatIconButton } from '@angular/material/button';
+import { MatIcon } from '@angular/material/icon';
 
 @Component({
-   selector: 'app-item',
-   templateUrl: './item.component.html',
-   styleUrls: ['./item.component.scss']
+    selector: 'app-item',
+    templateUrl: './item.component.html',
+    styleUrls: ['./item.component.scss'],
+    imports: [MatCard, MatCardHeader, MatCardTitle, MatCardContent, MatIconButton, MatIcon]
 })
-export class ItemComponent implements OnInit {
+export class ItemComponent {
 
-   @Input() name: String;
-   @Input() description: String;
-   @Input() price: String;
-
-   constructor() { }
-
-   ngOnInit(): void {
-   }
+   readonly name = input<string>();
+   readonly description = input<string>();
+   readonly price = input<string>();
 
    like() {
-      console.info('like ' + this.name);
+      console.info('like ' + this.name());
    }
 
 }

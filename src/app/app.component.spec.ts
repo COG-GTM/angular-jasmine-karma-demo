@@ -5,13 +5,11 @@ import { AppComponent } from './app.component';
 describe('AppComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        RouterTestingModule
-      ],
-      declarations: [
+    imports: [
+        RouterTestingModule,
         AppComponent
-      ],
-    }).compileComponents();
+    ],
+}).compileComponents();
   });
 
   it('should create the app', () => {
@@ -31,7 +29,16 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('span')?.textContent).toContain('angular-jasmine-karma-demo app is running!');
+    expect(compiled.querySelector('.sp-footer__demo')?.textContent).toContain('Build: angular-jasmine-karma-demo');
+  });
+
+  // Test for the S&P Global brand shell
+  it('should render the S&P Global logo and footer', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    expect(compiled.querySelector('header img')?.getAttribute('alt')).toBe('S&P Global');
+    expect(compiled.querySelector('footer')?.textContent).toContain('© 2026 S&P Global. Essential Intelligence.');
   });
 
   // Test for verifying router-outlet is present
@@ -49,6 +56,6 @@ describe('AppComponent', () => {
     app.title = 'new-title';
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('span')?.textContent).toContain('new-title app is running!');
+    expect(compiled.querySelector('.sp-footer__demo')?.textContent).toContain('Build: new-title');
   });
 });

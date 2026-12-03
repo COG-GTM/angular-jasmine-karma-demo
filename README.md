@@ -4,6 +4,12 @@ This project was generated with [Angular CLI](https://github.com/angular/angular
 
 <br />
 
+## Requirements
+
+Angular 21 needs Node `^20.19.0 || ^22.12.0 || >=24.0.0`; run `npm ci` first.
+
+<br />
+
 ## Development server
 
 Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
@@ -26,7 +32,7 @@ It is intended to be an introduction to unit testing with jasmine, providing inf
 
 > Karma: is a test runner, it allows us to run the test suite. It's developed by Google.
 
-> Both, Jasmine and Karma, come preinstalled and preconfigured in an Angular project created with Angular CLI.
+> This project keeps Jasmine and Karma (via `@angular/build:karma`). Older Angular CLI versions configured them by default; new Angular 21 CLI projects default to Vitest instead.
 
 > The Unit Tests must be coded in component-name.**spec.ts** files, so that Karma can find them.
 
@@ -55,9 +61,9 @@ https://en.wikipedia.org/wiki/Test_double
     ```
 2. Act: which should be the invocation of the method being tested
     ``` js
-    component.form.controls['name'].setValue('foo');
-    component.form.controls['description'].setValue('bar');
-    component.form.controls['price'].setValue('33');
+    component.form.controls['name'].setValue('Capital IQ Pro');
+    component.form.controls['description'].setValue('Market Intelligence');
+    component.form.controls['price'].setValue('24000');
     ``` 
 3. Assert: check whether the expectations were met.
     ``` js
@@ -115,8 +121,8 @@ To help a test suite DRY up any duplicated setup and teardown code, Jasmine prov
 ### Testing form validation
 You can see an example at **add-item.component.spec.ts**
 
-### Testing sharing data from parent to child (using @Input)
-You can see an example at **item-detail.component.spec.ts**
+### Testing sharing data from parent to child (using signal `input()`)
+You can see an example at **item-detail.component.spec.ts**: `item` is an `input.required<Item>()`, set from the test with `fixture.componentRef.setInput('item', ...)` and read as `component.item()`.
 
 ### Testing calling a service from a component
 You can see an example at **users.component.spec.ts**
