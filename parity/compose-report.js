@@ -63,7 +63,7 @@ const testRows = Object.entries(tests).map(([k, v]) => `| ${k} | ${mark(v.baseli
 
 const md = `# Parity report
 
-Same Playwright specs against **baseline** (rebranded Angular 12, http://localhost:4000) and **upgraded** (http://localhost:4200).
+Same Playwright specs against **baseline** (rebranded Angular 12, http://localhost:4000) and **upgraded** (Angular 21: standalone, signals, zoneless, http://localhost:4200).
 \`retries: 2\` is set because the Leaders page calls the public jsonplaceholder.typicode.com API.
 
 ## Flows
