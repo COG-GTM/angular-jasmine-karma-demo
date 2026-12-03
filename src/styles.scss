@@ -62,11 +62,11 @@ a:hover { color: var(--sp-red); }
   cursor: pointer;
 }
 .mat-mdc-raised-button {
-  --mdc-protected-button-container-height: 44px;
-  --mdc-protected-button-label-text-font: var(--sp-font);
-  --mdc-protected-button-label-text-size: 16px;
-  --mdc-protected-button-label-text-weight: 700;
-  --mdc-protected-button-label-text-tracking: normal;
+  --mat-button-protected-container-height: 44px;
+  --mat-button-protected-label-text-font: var(--sp-font);
+  --mat-button-protected-label-text-size: 16px;
+  --mat-button-protected-label-text-weight: 700;
+  --mat-button-protected-label-text-tracking: normal;
 }
 .mat-mdc-raised-button[disabled] { background: var(--sp-muted) !important; }
 .sp-btn:hover, .mat-mdc-raised-button:not([disabled]):hover { background: #b00022 !important; }
@@ -118,7 +118,7 @@ a:hover { color: var(--sp-red); }
 .sp-card__price { color: var(--sp-black); font-size: 20px; font-weight: 700; margin: 12px 0 4px; }
 .sp-card__desc { color: var(--sp-text); margin: 0 0 12px; text-transform: capitalize; }
 .sp-card .mat-mdc-icon-button {
-  --mdc-icon-button-icon-color: var(--sp-red);
+  --mat-icon-button-icon-color: var(--sp-red);
   color: var(--sp-red); border-radius: 0; border: 1px solid var(--sp-line); background: #fff;
   width: 40px; height: 40px; padding: 9.2px 7px 0;
 }
