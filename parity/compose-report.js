@@ -18,15 +18,18 @@ const pad = (img, w, h) => {
   return out;
 };
 
-const names = fs.existsSync(path.join(screens, 'baseline'))
-  ? fs.readdirSync(path.join(screens, 'baseline')).filter((f) => f.endsWith('.png')).sort()
-  : [];
+const pngs = (project) => {
+  const dir = path.join(screens, project);
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.png')) : [];
+};
+const names = [...new Set([...pngs('baseline'), ...pngs('upgraded')])].sort();
 const shotRows = [];
 const maxDiff = Number(process.env.PARITY_MAX_DIFF ?? 0.1);
-const failures = [];
+const failures = names.length ? [] : ['no screenshots found in report/screens'];
 for (const file of names) {
   const a = read(path.join(screens, 'baseline', file));
   const b = read(path.join(screens, 'upgraded', file));
+  if (!a) { shotRows.push(`| ${file.replace('.png', '')} | missing | ${b.width}x${b.height} | n/a |`); failures.push(`${file}: missing baseline screenshot`); continue; }
   if (!b) { shotRows.push(`| ${file.replace('.png', '')} | yes | missing | n/a |`); failures.push(`${file}: missing upgraded screenshot`); continue; }
   const w = Math.max(a.width, b.width), h = Math.max(a.height, b.height);
   const pa = pad(a, w, h), pb = pad(b, w, h);
