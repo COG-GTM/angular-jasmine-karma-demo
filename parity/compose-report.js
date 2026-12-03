@@ -32,8 +32,9 @@ for (const file of names) {
   const pa = pad(a, w, h), pb = pad(b, w, h);
   const diff = new PNG({ width: w, height: h });
   const changed = pixelmatch(pa.data, pb.data, diff.data, w, h, { threshold: 0.1 });
-  const pct = ((changed / (w * h)) * 100).toFixed(2);
-  if (Number(pct) > maxDiff) failures.push(`${file}: ${pct}% > ${maxDiff}%`);
+  const ratio = (changed / (w * h)) * 100;
+  const pct = ratio.toFixed(2);
+  if (ratio > maxDiff) failures.push(`${file}: ${pct}% > ${maxDiff}%`);
   const gap = 16;
   const out = new PNG({ width: w * 2 + gap, height: h });
   out.data.fill(255);
