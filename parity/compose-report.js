@@ -93,6 +93,8 @@ nvm install 20.20.2 && nvm use 20.20.2 && npm ci && npx ng serve --port 4200
 cd parity && npm ci && npx playwright install chromium && npx playwright test && node compose-report.js
 \`\`\`
 
+If a fresh clone cannot find the baseline commit (for example after a squash merge), fetch it first: `git fetch origin pull/134/head`.
+
 Brand before/after screenshots (original vs rebranded, both Angular 12) are in [brand/](brand/).
 `;
 fs.writeFileSync(path.join(report, 'README.md'), md);
