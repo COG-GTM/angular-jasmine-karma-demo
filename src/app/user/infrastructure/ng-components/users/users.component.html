@@ -7,12 +7,12 @@
   <button type="button" mat-raised-button color="warn" (click)="getUsers()">Get Leaders</button>
   <div>
     <ul class="leaders-list">
-      @for (user of users; track user.id; let i = $index) {
+      @for (user of users(); track user.id; let i = $index) {
         <li>
           <span class="leader-name">{{ user.name }}</span>
           <span class="leader-title">{{ roles[i % roles.length].title }}</span>
           @if (user.address) {
-            <span class="sp-meta">{{ roles[i % roles.length].division }} — {{ user.address?.city }}</span>
+            <span class="sp-meta">{{ roles[i % roles.length].division }} — {{ user.address.city }}</span>
           }
         </li>
       }

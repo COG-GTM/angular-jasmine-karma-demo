@@ -1,4 +1,4 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { Item } from '../../../domain/item.model';
 
 @Component({
@@ -6,13 +6,8 @@ import { Item } from '../../../domain/item.model';
     templateUrl: './item-detail.component.html',
     styleUrls: ['./item-detail.component.scss']
 })
-export class ItemDetailComponent implements OnInit {
+export class ItemDetailComponent {
 
-   @Input() item: Item;
-
-   constructor() { }
-
-   ngOnInit(): void {
-   }
+   readonly item = input.required<Item>();
 
 }

@@ -53,40 +53,40 @@ describe('ItemComponent: testing basic component creation', () => {
       expect(component).toBeTruthy();
    });
 
-   // Test for @Input properties - name
+   // Test for signal inputs - name
    it('should accept name input', () => {
-      component.name = 'Capital IQ Pro';
+      fixture.componentRef.setInput('name', 'Capital IQ Pro');
       fixture.detectChanges();
-      expect(component.name).toEqual('Capital IQ Pro');
+      expect(component.name()).toEqual('Capital IQ Pro');
    });
 
-   // Test for @Input properties - description
+   // Test for signal inputs - description
    it('should accept description input', () => {
-      component.description = 'Market Intelligence';
+      fixture.componentRef.setInput('description', 'Market Intelligence');
       fixture.detectChanges();
-      expect(component.description).toEqual('Market Intelligence');
+      expect(component.description()).toEqual('Market Intelligence');
    });
 
-   // Test for @Input properties - price
+   // Test for signal inputs - price
    it('should accept price input', () => {
-      component.price = '24000';
+      fixture.componentRef.setInput('price', '24000');
       fixture.detectChanges();
-      expect(component.price).toEqual('24000');
+      expect(component.price()).toEqual('24000');
    });
 
    // Test for the like() method
    it('should call like() method', () => {
       spyOn(console, 'info');
-      component.name = 'Capital IQ Pro';
+      fixture.componentRef.setInput('name', 'Capital IQ Pro');
       component.like();
       expect(console.info).toHaveBeenCalledWith('like Capital IQ Pro');
    });
 
    // Test for rendering name in the template
    it('should render name in the template', () => {
-      component.name = 'Capital IQ Pro';
-      component.description = 'Market Intelligence';
-      component.price = '24000';
+      fixture.componentRef.setInput('name', 'Capital IQ Pro');
+      fixture.componentRef.setInput('description', 'Market Intelligence');
+      fixture.componentRef.setInput('price', '24000');
       fixture.detectChanges();
       const compiled = fixture.nativeElement as HTMLElement;
       expect(compiled.textContent).toContain('Capital IQ Pro');
@@ -94,9 +94,9 @@ describe('ItemComponent: testing basic component creation', () => {
 
    // Test for rendering price in the template
    it('should render price in the template', () => {
-      component.name = 'Capital IQ Pro';
-      component.description = 'Market Intelligence';
-      component.price = '24000';
+      fixture.componentRef.setInput('name', 'Capital IQ Pro');
+      fixture.componentRef.setInput('description', 'Market Intelligence');
+      fixture.componentRef.setInput('price', '24000');
       fixture.detectChanges();
       const compiled = fixture.nativeElement as HTMLElement;
       expect(compiled.textContent).toContain('24000 €');
@@ -104,9 +104,9 @@ describe('ItemComponent: testing basic component creation', () => {
 
    // Test for rendering description in the template
    it('should render description in the template', () => {
-      component.name = 'Capital IQ Pro';
-      component.description = 'Market Intelligence';
-      component.price = '24000';
+      fixture.componentRef.setInput('name', 'Capital IQ Pro');
+      fixture.componentRef.setInput('description', 'Market Intelligence');
+      fixture.componentRef.setInput('price', '24000');
       fixture.detectChanges();
       const compiled = fixture.nativeElement as HTMLElement;
       expect(compiled.textContent).toContain('Market Intelligence');
@@ -115,9 +115,9 @@ describe('ItemComponent: testing basic component creation', () => {
    // Test for like button click
    it('should call like() when like button is clicked', () => {
       spyOn(component, 'like');
-      component.name = 'Capital IQ Pro';
-      component.description = 'Market Intelligence';
-      component.price = '24000';
+      fixture.componentRef.setInput('name', 'Capital IQ Pro');
+      fixture.componentRef.setInput('description', 'Market Intelligence');
+      fixture.componentRef.setInput('price', '24000');
       fixture.detectChanges();
       
       const likeButton = fixture.debugElement.query(By.css('button')).nativeElement;

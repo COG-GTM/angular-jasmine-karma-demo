@@ -1,5 +1,6 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { UsersServices } from '../../../application/UsersServices';
+import { User } from '../../../domain/user.model';
 import { MatButton } from '@angular/material/button';
 
 @Component({
@@ -8,10 +9,10 @@ import { MatButton } from '@angular/material/button';
     styleUrls: ['./users.component.scss'],
     imports: [MatButton]
 })
-export class UsersComponent implements OnInit {
+export class UsersComponent {
    usersServices = inject(UsersServices);
 
-   users:any = [];
+   readonly users = signal<User[]>([]);
 
    readonly roles = [
       { title: 'Head of Credit Research', division: 'S&P Global Ratings' },
@@ -26,11 +27,8 @@ export class UsersComponent implements OnInit {
       { title: 'Chief Index Strategist', division: 'S&P Dow Jones Indices' },
    ];
 
-   ngOnInit(): void {
-   }
-
    getUsers() {
       console.info('getUsers');
-      this.usersServices.getUsers().subscribe(users => {this.users = users});
+      this.usersServices.getUsers().subscribe(users => this.users.set(users as User[]));
    }
 }

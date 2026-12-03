@@ -20,7 +20,7 @@ describe('ItemDetailComponent: testing @Input from parent', () => {
 
       // pretend that it was wired to something that supplied an Item
       itemInput = { 'name': 'RatingsDirect', 'description': 'Ratings', 'price': '18500' };
-      component.item = itemInput;
+      fixture.componentRef.setInput('item', itemInput);
 
       // trigger initial data binding
       fixture.detectChanges();
@@ -31,36 +31,36 @@ describe('ItemDetailComponent: testing @Input from parent', () => {
    });
 
    it('should get the name param value from @Input', () => {
-      expect(component.item.name).toContain(itemInput.name);
+      expect(component.item().name).toContain(itemInput.name);
    });
 
    it('should get the description param value from @Input', () => {
-      expect(component.item.description).toContain(itemInput.description);
+      expect(component.item().description).toContain(itemInput.description);
    });
 
    it('should get the price param value from @Input', () => {
-      expect(component.item.price).toContain(itemInput.price);
+      expect(component.item().price).toContain(itemInput.price);
    });
 
    it('should handle null item input', () => {
-      component.item = null as any;
+      fixture.componentRef.setInput('item', null as any);
       fixture.detectChanges();
-      expect(component.item).toBeNull();
+      expect(component.item()).toBeNull();
    });
 
    it('should handle undefined item input', () => {
-      component.item = undefined as any;
+      fixture.componentRef.setInput('item', undefined as any);
       fixture.detectChanges();
-      expect(component.item).toBeUndefined();
+      expect(component.item()).toBeUndefined();
    });
 
    it('should accept item with different values', () => {
       const newItem = { 'name': 'Platts Dated Brent', 'description': 'Commodity Insights', 'price': '32000' };
-      component.item = newItem;
+      fixture.componentRef.setInput('item', newItem);
       fixture.detectChanges();
-      expect(component.item.name).toEqual('Platts Dated Brent');
-      expect(component.item.description).toEqual('Commodity Insights');
-      expect(component.item.price).toEqual('32000');
+      expect(component.item().name).toEqual('Platts Dated Brent');
+      expect(component.item().description).toEqual('Commodity Insights');
+      expect(component.item().price).toEqual('32000');
    });
 
    it('should render the Product details text', () => {
