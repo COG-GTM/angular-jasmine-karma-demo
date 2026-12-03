@@ -29,6 +29,6 @@ export class UsersComponent {
 
    getUsers() {
       console.info('getUsers');
-      this.usersServices.getUsers().subscribe(users => this.users.set(users as User[]));
+      this.usersServices.getUsers().subscribe(users => this.users.set(users));
    }
 }

@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { User } from '../domain/user.model';
 
 @Injectable({
     providedIn: 'root'
@@ -11,7 +12,7 @@ export class UsersServices {
    private url = "https://jsonplaceholder.typicode.com/users";
 
    getUsers() {
-      return this.httpClient.get(this.url);
+      return this.httpClient.get<User[]>(this.url);
    }
 
 }

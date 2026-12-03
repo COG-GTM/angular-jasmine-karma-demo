@@ -4,6 +4,7 @@ import { of, throwError } from 'rxjs';
 import { By } from '@angular/platform-browser';
 
 import { UsersComponent } from './users.component';
+import { User } from '../../../domain/user.model';
 
 describe('UsersComponent: testing calling a service from a component.', () => {
    let component: UsersComponent;
@@ -30,34 +31,33 @@ describe('UsersComponent: testing calling a service from a component.', () => {
    it('getUsers() should return a list of users', () => {
       // 1º Arrange: we doubled the service
       /* The array to be returned by the service.
-      Here we could also test the data structure thar we receibe from backend; for this test
-      I've only added a string, but I could add objects with more fields.
+      It mirrors the shape returned by jsonplaceholder /users (id + name).
        */
-      const users = ['Leanne Graham', 'Ervin Howell', 'Clementine Bauch'];
+      const users = [{id: 1, name: 'Leanne Graham'}, {id: 2, name: 'Ervin Howell'}, {id: 3, name: 'Clementine Bauch'}];
       /* params:
       1 service to spy
       2 method to replace with the spy */
-      spyOn(component.usersServices, 'getUsers').and.returnValue(of({users: users}));
+      spyOn(component.usersServices, 'getUsers').and.returnValue(of(users));
       
       // 2º act: call the service
       component.getUsers();
 
-       //3º assert: we expect to receibe an object with an array of users
-      expect(component.users() as unknown).toEqual({users});
+       //3º assert: we expect to receive the array of users
+      expect(component.users()).toEqual(users);
    });
 
    it('getUsers() should handle empty user list', () => {
-      const users: string[] = [];
-      spyOn(component.usersServices, 'getUsers').and.returnValue(of({users: users}));
+      const users: User[] = [];
+      spyOn(component.usersServices, 'getUsers').and.returnValue(of(users));
       
       component.getUsers();
-      expect(component.users() as unknown).toEqual({users});
+      expect(component.users()).toEqual(users);
    });
 
    it('getUsers() should log to console when called', () => {
       spyOn(console, 'info');
-      const users = ['Leanne Graham', 'Ervin Howell'];
-      spyOn(component.usersServices, 'getUsers').and.returnValue(of({users: users}));
+      const users = [{id: 1, name: 'Leanne Graham'}, {id: 2, name: 'Ervin Howell'}];
+      spyOn(component.usersServices, 'getUsers').and.returnValue(of(users));
       
       component.getUsers();
       expect(console.info).toHaveBeenCalledWith('getUsers');
@@ -86,7 +86,7 @@ describe('UsersComponent: testing calling a service from a component.', () => {
    });
 
    it('should render user list when users are loaded', () => {
-      const users = [{name: 'Leanne Graham'}, {name: 'Ervin Howell'}];
+      const users = [{id: 1, name: 'Leanne Graham'}, {id: 2, name: 'Ervin Howell'}];
       spyOn(component.usersServices, 'getUsers').and.returnValue(of(users));
       
       component.getUsers();
