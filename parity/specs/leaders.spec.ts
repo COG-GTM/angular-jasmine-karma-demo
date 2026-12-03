@@ -34,8 +34,9 @@ test.describe('Leaders directory (users)', () => {
     const button = page.getByRole('button', { name: 'Get Leaders' });
     await button.click();
     await expect(page.locator('main li')).toHaveCount(10);
+    const second = page.waitForResponse('https://jsonplaceholder.typicode.com/users');
     await button.click();
-    await page.waitForLoadState('networkidle');
+    expect((await second).status()).toBe(200);
     await expect(page.locator('main li')).toHaveCount(10);
   });
 });
