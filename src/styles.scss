@@ -21,8 +21,8 @@ body {
   color: var(--sp-text);
   background: #fff;
 }
-.mat-typography, .mat-card, .mat-button, .mat-raised-button, .mat-icon-button,
-.mat-card-title, .mat-card-content, .mat-form-field {
+.mat-typography, .mat-mdc-card, .mat-mdc-button, .mat-mdc-raised-button, .mat-mdc-icon-button,
+.mat-mdc-card-title, .mat-mdc-card-content, .mat-mdc-form-field {
   font-family: var(--sp-font) !important;
 }
 /* Material 15+ typography adds letter-spacing to body text; S&P type uses none. */
@@ -49,7 +49,7 @@ a:hover { color: var(--sp-red); }
 .sp-page-head { padding: 40px 0 32px; border-bottom: 1px solid var(--sp-line); margin-bottom: 32px; }
 
 /* Buttons: square, red fill */
-.sp-btn, .mat-raised-button.mat-warn, .mat-raised-button {
+.sp-btn, .mat-mdc-raised-button {
   border-radius: 0 !important;
   box-shadow: none !important;
   background: var(--sp-red) !important;
@@ -61,8 +61,15 @@ a:hover { color: var(--sp-red); }
   border: 0;
   cursor: pointer;
 }
-.mat-raised-button[disabled] { background: var(--sp-muted) !important; }
-.sp-btn:hover, .mat-raised-button:not([disabled]):hover { background: #b00022 !important; }
+.mat-mdc-raised-button {
+  --mdc-protected-button-container-height: 44px;
+  --mdc-protected-button-label-text-font: var(--sp-font);
+  --mdc-protected-button-label-text-size: 16px;
+  --mdc-protected-button-label-text-weight: 700;
+  --mdc-protected-button-label-text-tracking: normal;
+}
+.mat-mdc-raised-button[disabled] { background: var(--sp-muted) !important; }
+.sp-btn:hover, .mat-mdc-raised-button:not([disabled]):hover { background: #b00022 !important; }
 
 /* Header */
 .sp-header { background: #fff; border-bottom: 1px solid var(--sp-line); }
@@ -98,15 +105,22 @@ a:hover { color: var(--sp-red); }
 .sp-footer__bottom strong { color: #fff; }
 
 /* Cards */
-.mat-card.sp-card {
+.mat-mdc-card.sp-card {
+  color: rgba(0, 0, 0, 0.87);
   border-radius: 0 !important;
   box-shadow: none !important;
   border: 1px solid var(--sp-line);
   background: var(--sp-surface);
   padding: 24px !important;
 }
-.sp-card .mat-card-header-text { margin: 0 !important; }
-.sp-card .mat-card-title { color: var(--sp-black); font-size: 22px; font-weight: 700; margin-bottom: 4px; text-transform: capitalize; }
+.sp-card .mat-mdc-card-header, .sp-card .mat-mdc-card-content { padding: 0 !important; }
+.sp-card .mat-mdc-card-title { color: var(--sp-black); font-size: 22px; font-weight: 700; line-height: 20px; letter-spacing: normal; margin: 0 0 12px; text-transform: capitalize; }
 .sp-card__price { color: var(--sp-black); font-size: 20px; font-weight: 700; margin: 12px 0 4px; }
 .sp-card__desc { color: var(--sp-text); margin: 0 0 12px; text-transform: capitalize; }
-.sp-card .mat-icon-button { color: var(--sp-red); border-radius: 0; border: 1px solid var(--sp-line); background: #fff; }
+.sp-card .mat-mdc-icon-button {
+  --mdc-icon-button-icon-color: var(--sp-red);
+  color: var(--sp-red); border-radius: 0; border: 1px solid var(--sp-line); background: #fff;
+  width: 40px; height: 40px; padding: 9.2px 7px 0;
+}
+.sp-card .mat-mdc-icon-button .mat-mdc-button-persistent-ripple,
+.sp-card .mat-mdc-icon-button .mat-mdc-button-ripple { border-radius: 0; }
