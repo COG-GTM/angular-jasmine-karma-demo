@@ -37,6 +37,7 @@ test.describe('Leaders directory (users)', () => {
     const second = page.waitForResponse('https://jsonplaceholder.typicode.com/users');
     await button.click();
     expect((await second).status()).toBe(200);
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     await expect(page.locator('main li')).toHaveCount(10);
   });
 });
