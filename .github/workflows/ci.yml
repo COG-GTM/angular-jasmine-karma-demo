@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+env:
+  NG_CLI_ANALYTICS: 'false'
+  # Rebranded Angular 12 app (feat(brand) commit) that the parity suite compares against.
+  BASELINE_SHA: d6080c0
+
+jobs:
+  build-test:
+    name: Build and unit tests (Angular 21)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.12.0
+          cache: npm
+      - run: npm ci
+      - run: npx ng build
+      - run: npx ng test --no-watch --browsers=ChromeHeadless
+
+  parity:
+    name: Parity (Angular 12 baseline vs Angular 21)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Serve baseline on :4000 (Node 14)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 14
+      - run: |
+          git worktree add ../baseline "$BASELINE_SHA"
+          cd ../baseline
+          npm install --no-audit --no-fund
+          nohup npx ng serve --port 4000 > ../baseline.log 2>&1 &
+      - name: Serve upgraded on :4200 (Node 22)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.12.0
+          cache: npm
+      - run: |
+          npm ci
+          nohup npx ng serve --port 4200 > ../upgraded.log 2>&1 &
+      - name: Install Playwright
+        working-directory: parity
+        run: npm ci && npx playwright install --with-deps chromium
+      - name: Wait for both apps
+        run: |
+          for port in 4000 4200; do
+            for i in $(seq 1 90); do
+              curl -sf "http://localhost:$port/shop" > /dev/null && break
+              sleep 2
+            done
+            curl -sf "http://localhost:$port/shop" > /dev/null || { cat ../baseline.log ../upgraded.log; exit 1; }
+          done
+      - name: Parity suite
+        working-directory: parity
+        run: npx playwright test && node compose-report.js
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parity-report
+          path: |
+            parity/report
+            parity/test-results
