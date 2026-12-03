@@ -26,6 +26,8 @@ jobs:
 
   parity:
     name: Parity (Angular 12 baseline vs Angular 21)
+    # BASELINE_SHA lives on the PR branch; after a squash merge it is not reachable from master.
+    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -62,7 +64,12 @@ jobs:
           done
       - name: Parity suite
         working-directory: parity
-        run: npx playwright test && node compose-report.js
+        run: |
+          rm -rf report/screens report/side-by-side
+          status=0
+          npx playwright test || status=$?
+          node compose-report.js || status=$?
+          exit $status
       - if: always()
         uses: actions/upload-artifact@v4
         with:
