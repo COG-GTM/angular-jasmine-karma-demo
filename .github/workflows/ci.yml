@@ -33,27 +33,42 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+      - name: Check that the baseline commit is reachable
+        id: baseline
+        run: |
+          if git cat-file -e "$BASELINE_SHA^{commit}" 2>/dev/null; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Baseline $BASELINE_SHA is not reachable (for example after a squash merge); parity skipped."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Serve baseline on :4000 (Node 14)
+        if: steps.baseline.outputs.available == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 14
       - run: |
+        if: steps.baseline.outputs.available == 'true'
           git worktree add ../baseline "$BASELINE_SHA"
           cd ../baseline
           npm install --no-audit --no-fund
           nohup npx ng serve --port 4000 > ../baseline.log 2>&1 &
       - name: Serve upgraded on :4200 (Node 22)
+        if: steps.baseline.outputs.available == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22.12.0
           cache: npm
       - run: |
+        if: steps.baseline.outputs.available == 'true'
           npm ci
           nohup npx ng serve --port 4200 > ../upgraded.log 2>&1 &
       - name: Install Playwright
+        if: steps.baseline.outputs.available == 'true'
         working-directory: parity
         run: npm ci && npx playwright install --with-deps chromium
       - name: Wait for both apps
+        if: steps.baseline.outputs.available == 'true'
         run: |
           for port in 4000 4200; do
             for i in $(seq 1 90); do
@@ -63,6 +78,7 @@ jobs:
             curl -sf "http://localhost:$port/shop" > /dev/null || { cat ../baseline.log ../upgraded.log; exit 1; }
           done
       - name: Parity suite
+        if: steps.baseline.outputs.available == 'true'
         working-directory: parity
         run: |
           rm -rf report/screens report/side-by-side
@@ -70,7 +86,7 @@ jobs:
           npx playwright test || status=$?
           node compose-report.js || status=$?
           exit $status
-      - if: always()
+      - if: always() && steps.baseline.outputs.available == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: parity-report
