@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { UsersServices } from '../../../application/UsersServices';
 import { MatButton } from '@angular/material/button';
 
@@ -9,6 +9,7 @@ import { MatButton } from '@angular/material/button';
     imports: [MatButton]
 })
 export class UsersComponent implements OnInit {
+   usersServices = inject(UsersServices);
 
    users:any = [];
 
@@ -24,8 +25,6 @@ export class UsersComponent implements OnInit {
       { title: 'Head of Big Picture Research', division: 'S&P Global Market Intelligence' },
       { title: 'Chief Index Strategist', division: 'S&P Dow Jones Indices' },
    ];
-
-   constructor(public usersServices: UsersServices) { }
 
    ngOnInit(): void {
    }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, Validators, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatFormField, MatLabel } from '@angular/material/form-field';
 import { MatInput } from '@angular/material/input';
@@ -12,10 +12,9 @@ import { MatIcon } from '@angular/material/icon';
     imports: [FormsModule, ReactiveFormsModule, MatFormField, MatLabel, MatInput, MatButton, MatIcon]
 })
 export class AddItemComponent implements OnInit {
+   private fb = inject(UntypedFormBuilder);
 
    form: UntypedFormGroup;
-
-   constructor(private fb: UntypedFormBuilder,) { }
 
    ngOnInit(): void {
       this.formInit();
