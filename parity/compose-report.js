@@ -22,15 +22,18 @@ const names = fs.existsSync(path.join(screens, 'baseline'))
   ? fs.readdirSync(path.join(screens, 'baseline')).filter((f) => f.endsWith('.png')).sort()
   : [];
 const shotRows = [];
+const maxDiff = Number(process.env.PARITY_MAX_DIFF ?? 0.1);
+const failures = [];
 for (const file of names) {
   const a = read(path.join(screens, 'baseline', file));
   const b = read(path.join(screens, 'upgraded', file));
-  if (!b) { shotRows.push(`| ${file.replace('.png', '')} | yes | missing | n/a |`); continue; }
+  if (!b) { shotRows.push(`| ${file.replace('.png', '')} | yes | missing | n/a |`); failures.push(`${file}: missing upgraded screenshot`); continue; }
   const w = Math.max(a.width, b.width), h = Math.max(a.height, b.height);
   const pa = pad(a, w, h), pb = pad(b, w, h);
   const diff = new PNG({ width: w, height: h });
   const changed = pixelmatch(pa.data, pb.data, diff.data, w, h, { threshold: 0.1 });
   const pct = ((changed / (w * h)) * 100).toFixed(2);
+  if (Number(pct) > maxDiff) failures.push(`${file}: ${pct}% > ${maxDiff}%`);
   const gap = 16;
   const out = new PNG({ width: w * 2 + gap, height: h });
   out.data.fill(255);
@@ -93,3 +96,7 @@ Brand before/after screenshots (original vs rebranded, both Angular 12) are in [
 `;
 fs.writeFileSync(path.join(report, 'README.md'), md);
 console.log(md);
+if (failures.length) {
+  console.error(`Screenshot parity failed:\n${failures.join('\n')}`);
+  process.exit(1);
+}
