@@ -20,7 +20,7 @@ The project pins Angular CLI 12, whose webpack build fails on Node.js 17 or newe
 export NODE_OPTIONS=--openssl-legacy-provider
 ```
 
-> **Known issue:** on `master` the app does not compile, so `npm start`, `npm run build` and `npm test` stop with TypeScript errors (two relative imports point one directory too high, and some specs use matchers Jasmine does not have). The steps above are otherwise correct; this README does not fix the code.
+> **Known issue:** on `master` the app does not compile, so `npm start`, `npm run build` and `npm test` stop with TypeScript errors (two relative imports are one `../` short of the feature folder, and some specs use matchers Jasmine does not have). The steps above are otherwise correct; this README does not fix the code.
 
 <br />
 
