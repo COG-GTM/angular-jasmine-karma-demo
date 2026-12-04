@@ -34,7 +34,7 @@ Run `npm start` (or `npx ng serve`) for a dev server. Navigate to `http://localh
 
 Run `npm test` (or `npx ng test`) to execute the unit tests via [Karma](https://karma-runner.github.io) in Chrome. It keeps watching for changes; add `-- --no-watch` for a single run. If Karma cannot find Chrome, set `CHROME_BIN` to the Chrome executable. You can run the tests even without the server running 😲 
 
-For a single headless run, use `npx ng test --no-watch --browsers=ChromeHeadless`. If Chrome exits with "No usable sandbox" (common in containers or when running as root), it also needs `--no-sandbox`, which takes a `ChromeHeadless`-based custom launcher; `karma.conf.js` does not define one.
+For a single headless run, use `npx ng test --no-watch --browsers=ChromeHeadless`. If Chrome exits with a sandbox error ("No usable sandbox" in many containers, or "Running as root without --no-sandbox is not supported" as root), it also needs `--no-sandbox`, which takes a `ChromeHeadless`-based custom launcher; `karma.conf.js` does not define one.
 
 <br />
 
