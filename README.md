@@ -4,15 +4,37 @@ This project was generated with [Angular CLI](https://github.com/angular/angular
 
 <br />
 
+## Setup
+
+Requires Node.js and npm, plus Google Chrome to run the unit tests. Install the dependencies from the repository root:
+
+```bash
+npm install
+```
+
+The Angular CLI is installed locally, so run it through npm (`npm start`, `npm test`) or `npx ng ...` rather than a global `ng`.
+
+The project pins Angular CLI 12, whose webpack build fails on Node.js 17 or newer with `ERR_OSSL_EVP_UNSUPPORTED`. On those versions, set this in the shell before every `ng` / `npm start` / `npm test` command:
+
+```bash
+export NODE_OPTIONS=--openssl-legacy-provider
+```
+
+> **Known issue:** on `master` the app does not compile, so `npm start`, `ng build` and `npm test` stop with TypeScript errors (two relative imports point one directory too high, and some specs use matchers Jasmine does not have). The steps above are otherwise correct; this README does not fix the code.
+
+<br />
+
 ## Development server
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+Run `npm start` (or `npx ng serve`) for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
 
 <br />
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io). You can run the tests even without the server running 😲 
+Run `npm test` (or `npx ng test`) to execute the unit tests via [Karma](https://karma-runner.github.io) in Chrome. It keeps watching for changes; add `-- --no-watch` for a single run. If Karma cannot find Chrome, set `CHROME_BIN` to the Chrome executable. You can run the tests even without the server running 😲 
+
+For a single headless run, use `npx ng test --no-watch --browsers=ChromeHeadless`. Inside a container or as root, Chrome also needs `--no-sandbox`, which takes a `ChromeHeadless`-based custom launcher; `karma.conf.js` does not define one.
 
 <br />
 
