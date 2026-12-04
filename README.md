@@ -6,7 +6,7 @@ This project was generated with [Angular CLI](https://github.com/angular/angular
 
 ## Setup
 
-Requires Node.js and npm, plus Google Chrome to run the unit tests. Install the dependencies from the repository root:
+Requires Node.js 12.14+ or 14.15+ (the Angular CLI refuses Node 13 and older 12/14 releases) and npm, plus Google Chrome to run the unit tests. Install the dependencies from the repository root:
 
 ```bash
 npm install
