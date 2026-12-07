@@ -1,0 +1,26 @@
+// Guards against CVE-2026-140238 (node-tar path traversal, fixed in tar 8.0.0).
+const fs = require('fs');
+const path = require('path');
+
+const MIN_MAJOR = 8;
+const lockfile = process.argv[2] || path.join(__dirname, '..', 'package-lock.json');
+const lock = JSON.parse(fs.readFileSync(lockfile, 'utf8'));
+
+const found = [];
+for (const [location, meta] of Object.entries(lock.packages || {})) {
+  if (/(^|\/)node_modules\/tar$/.test(location)) found.push([location, meta.version]);
+}
+(function walk(deps, trail) {
+  for (const [name, meta] of Object.entries(deps || {})) {
+    if (name === 'tar') found.push([`${trail}tar (dependencies)`, meta.version]);
+    walk(meta.dependencies, `${trail}${name} > `);
+  }
+})(lock.dependencies, '');
+
+const vulnerable = found.filter(([, version]) => parseInt(version, 10) < MIN_MAJOR);
+if (vulnerable.length) {
+  console.error(`tar < ${MIN_MAJOR}.0.0 is vulnerable to CVE-2026-140238:`);
+  vulnerable.forEach(([location, version]) => console.error(`  ${location}@${version}`));
+  process.exit(1);
+}
+console.log(`tar OK (${found.map(([, v]) => v).join(', ') || 'not installed'}) in ${path.basename(lockfile)}`);
