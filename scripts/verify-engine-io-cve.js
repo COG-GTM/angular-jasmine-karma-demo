@@ -70,17 +70,52 @@ function checkPackageManifest() {
   return { karmaRange: pkg.devDependencies && pkg.devDependencies.karma, overrideRange };
 }
 
-function checkInstalledPackages() {
-  const engineIoPkgPath = path.join(ROOT_DIR, 'node_modules', 'engine.io', 'package.json');
-  const karmaPkgPath = path.join(ROOT_DIR, 'node_modules', 'karma', 'package.json');
-  if (!fs.existsSync(engineIoPkgPath)) {
+function findPackageDir(entryPath, expectedName) {
+  let dir = path.dirname(entryPath);
+  while (dir && dir !== path.dirname(dir)) {
+    const pkgPath = path.join(dir, 'package.json');
+    if (fs.existsSync(pkgPath)) {
+      const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+      if (pkg.name === expectedName) {
+        return { dir, pkgPath, pkg };
+      }
+    }
+    dir = path.dirname(dir);
+  }
+  throw new Error(`Unable to locate package.json for ${expectedName} from ${entryPath}`);
+}
+
+function resolveInstalledEngineIo() {
+  const nodeModulesDir = path.join(ROOT_DIR, 'node_modules');
+  if (!fs.existsSync(nodeModulesDir)) {
     return null;
   }
-  const engineIoPkg = JSON.parse(fs.readFileSync(engineIoPkgPath, 'utf8'));
+  const searchPaths = [ROOT_DIR];
+  try {
+    const karmaEntry = require.resolve('karma', { paths: [ROOT_DIR] });
+    const karmaDir = findPackageDir(karmaEntry, 'karma').dir;
+    searchPaths.push(karmaDir);
+    const socketIoEntry = require.resolve('socket.io', { paths: [karmaDir, ROOT_DIR] });
+    const socketIoDir = findPackageDir(socketIoEntry, 'socket.io').dir;
+    searchPaths.push(socketIoDir);
+  } catch (_) {
+    // Fall back to resolving engine.io directly from ROOT_DIR.
+  }
+  const engineIoEntry = require.resolve('engine.io', { paths: searchPaths });
+  const { dir: engineIoDir, pkgPath: engineIoPkgPath } = findPackageDir(engineIoEntry, 'engine.io');
+  return { engineIoDir, engineIoPkgPath };
+}
+
+function checkInstalledPackages(resolved) {
+  if (!resolved) {
+    return null;
+  }
+  const engineIoPkg = JSON.parse(fs.readFileSync(resolved.engineIoPkgPath, 'utf8'));
   assert.ok(
     isVersionAtLeast(engineIoPkg.version, MIN_FIXED_VERSION),
-    `Installed node_modules/engine.io is ${engineIoPkg.version}; requires >= ${MIN_FIXED_VERSION.join('.')}`
+    `Installed engine.io (${resolved.engineIoPkgPath}) is ${engineIoPkg.version}; requires >= ${MIN_FIXED_VERSION.join('.')}`
   );
+  const karmaPkgPath = path.join(ROOT_DIR, 'node_modules', 'karma', 'package.json');
   const karmaPkg = fs.existsSync(karmaPkgPath)
     ? JSON.parse(fs.readFileSync(karmaPkgPath, 'utf8'))
     : null;
@@ -99,12 +134,11 @@ function sendRawRequest(port, options, body) {
   });
 }
 
-async function checkEngineIoRuntimeStability() {
-  const engineIoPath = path.join(ROOT_DIR, 'node_modules', 'engine.io');
-  if (!fs.existsSync(engineIoPath)) {
+async function checkEngineIoRuntimeStability(resolved) {
+  if (!resolved) {
     return false;
   }
-  const engine = require(engineIoPath);
+  const engine = require(resolved.engineIoDir);
   const httpServer = http.createServer();
   const ioServer = engine.attach(httpServer);
 
@@ -140,8 +174,9 @@ async function checkEngineIoRuntimeStability() {
 async function main() {
   const lockEntries = checkLockfile();
   const manifest = checkPackageManifest();
-  const installed = checkInstalledPackages();
-  const runtimeChecked = await checkEngineIoRuntimeStability();
+  const resolved = resolveInstalledEngineIo();
+  const installed = checkInstalledPackages(resolved);
+  const runtimeChecked = await checkEngineIoRuntimeStability(resolved);
 
   console.log('CVE-2026-137200 (engine.io >= 6.6.12) verification passed:');
   for (const entry of lockEntries) {
@@ -150,6 +185,8 @@ async function main() {
   console.log(`  - package.json karma: ${manifest.karmaRange}, overrides.engine.io: ${manifest.overrideRange}`);
   if (installed) {
     console.log(`  - installed: engine.io@${installed.engineIoVersion}, karma@${installed.karmaVersion}`);
+  } else {
+    console.log('  - installed/runtime checks skipped (node_modules not present; run npm ci first)');
   }
   if (runtimeChecked) {
     console.log('  - runtime check: engine.io server handled valid & malformed requests without crash');
