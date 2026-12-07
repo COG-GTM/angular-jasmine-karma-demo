@@ -18,9 +18,12 @@ for (const [location, meta] of Object.entries(lock.packages || {})) {
   }
 })(lock.dependencies, '');
 
-const vulnerable = found.filter(([, version]) => parseInt(version, 10) < MIN_MAJOR);
+const vulnerable = found.filter(([, version]) => {
+  const release = /^(\d+)\.\d+\.\d+$/.exec(version || '');
+  return !release || Number(release[1]) < MIN_MAJOR;
+});
 if (vulnerable.length) {
-  console.error(`tar < ${MIN_MAJOR}.0.0 is vulnerable to CVE-2026-140238:`);
+  console.error(`tar < ${MIN_MAJOR}.0.0 (or an unverifiable version) is vulnerable to CVE-2026-140238:`);
   vulnerable.forEach(([location, version]) => console.error(`  ${location}@${version}`));
   process.exit(1);
 }
