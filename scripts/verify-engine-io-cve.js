@@ -90,17 +90,17 @@ function resolveInstalledEngineIo() {
   if (!fs.existsSync(nodeModulesDir)) {
     return null;
   }
-  const searchPaths = [ROOT_DIR];
+  const searchPaths = [];
   try {
     const karmaEntry = require.resolve('karma', { paths: [ROOT_DIR] });
     const karmaDir = findPackageDir(karmaEntry, 'karma').dir;
-    searchPaths.push(karmaDir);
     const socketIoEntry = require.resolve('socket.io', { paths: [karmaDir, ROOT_DIR] });
     const socketIoDir = findPackageDir(socketIoEntry, 'socket.io').dir;
-    searchPaths.push(socketIoDir);
+    searchPaths.push(socketIoDir, karmaDir);
   } catch (_) {
     // Fall back to resolving engine.io directly from ROOT_DIR.
   }
+  searchPaths.push(ROOT_DIR);
   const engineIoEntry = require.resolve('engine.io', { paths: searchPaths });
   const { dir: engineIoDir, pkgPath: engineIoPkgPath } = findPackageDir(engineIoEntry, 'engine.io');
   return { engineIoDir, engineIoPkgPath };
