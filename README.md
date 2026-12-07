@@ -12,7 +12,7 @@ Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app w
 
 ## Running unit tests
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io). You can run the tests even without the server running 😲 
+Run `npm test` to execute the unit tests via [Karma](https://karma-runner.github.io); it first runs `npm run check:tar`, which fails if `package-lock.json` resolves a `tar` older than 8.0.0 (CVE-2026-140238). You can run the tests even without the server running 😲 
 
 <br />
 
