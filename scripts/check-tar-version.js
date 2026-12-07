@@ -8,11 +8,12 @@ const lock = JSON.parse(fs.readFileSync(lockfile, 'utf8'));
 
 const found = [];
 for (const [location, meta] of Object.entries(lock.packages || {})) {
-  if (/(^|\/)node_modules\/tar$/.test(location)) found.push([location, meta.version]);
+  if (/(^|\/)node_modules\/tar$/.test(location) || meta.name === 'tar') found.push([location, meta.version]);
 }
 (function walk(deps, trail) {
   for (const [name, meta] of Object.entries(deps || {})) {
-    if (name === 'tar') found.push([`${trail}tar (dependencies)`, meta.version]);
+    const alias = /^npm:tar@(.+)$/.exec(meta.version || '');
+    if (name === 'tar' || alias) found.push([`${trail}${name} (dependencies)`, alias ? alias[1] : meta.version]);
     walk(meta.dependencies, `${trail}${name} > `);
   }
 })(lock.dependencies, '');
