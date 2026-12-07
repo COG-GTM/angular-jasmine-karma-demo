@@ -8,9 +8,21 @@ const FIXED = { 5: [5, 2, 8], 6: [6, 2, 7], 7: [7, 5, 14], 8: [8, 23, 0] };
 const lockPath = path.join(__dirname, '..', 'package-lock.json');
 const lock = JSON.parse(fs.readFileSync(lockPath, 'utf8'));
 
-const found = Object.entries(lock.packages || {})
-  .filter(([location]) => /(^|\/)node_modules\/ws$/.test(location))
-  .map(([location, pkg]) => ({ location, version: pkg.version }));
+// lockfileVersion 2/3 lists installs under "packages"; v1 (npm 6) only nests them under "dependencies".
+const collectV1 = (deps, prefix, out) => {
+  Object.entries(deps || {}).forEach(([name, dep]) => {
+    const location = `${prefix}node_modules/${name}`;
+    if (name === 'ws') out.push({ location, version: dep.version });
+    collectV1(dep.dependencies, `${location}/`, out);
+  });
+  return out;
+};
+
+const found = lock.packages
+  ? Object.entries(lock.packages)
+      .filter(([location]) => /(^|\/)node_modules\/ws$/.test(location))
+      .map(([location, pkg]) => ({ location, version: pkg.version }))
+  : collectV1(lock.dependencies, '', []);
 
 const isPatched = (version) => {
   const parts = version.split('-')[0].split('.').map(Number);
@@ -25,7 +37,7 @@ const isPatched = (version) => {
 const vulnerable = found.filter(({ version }) => !isPatched(version));
 
 if (found.length === 0) {
-  console.error('check-ws-version: no ws entries found in package-lock.json "packages"; lockfile format changed?');
+  console.error('check-ws-version: no ws entries found in package-lock.json; lockfile format changed?');
   process.exit(1);
 }
 if (vulnerable.length > 0) {
