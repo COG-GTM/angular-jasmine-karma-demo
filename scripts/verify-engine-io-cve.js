@@ -63,9 +63,12 @@ function checkPackageManifest() {
   const pkgPath = path.join(ROOT_DIR, 'package.json');
   const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
   const overrideRange = pkg.overrides && pkg.overrides['engine.io'];
+  const rangeMatch = typeof overrideRange === 'string'
+    ? overrideRange.trim().match(/^(?:>=|\^|~)?(\d+\.\d+\.\d+)$/)
+    : null;
   assert.ok(
-    typeof overrideRange === 'string' && overrideRange.includes('6.6.12'),
-    `Expected package.json overrides["engine.io"] to enforce >= 6.6.12, got: ${overrideRange}`
+    rangeMatch && isVersionAtLeast(rangeMatch[1], MIN_FIXED_VERSION),
+    `Expected package.json overrides["engine.io"] to enforce >= ${MIN_FIXED_VERSION.join('.')}, got: ${overrideRange}`
   );
   return { karmaRange: pkg.devDependencies && pkg.devDependencies.karma, overrideRange };
 }
