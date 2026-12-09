@@ -1,0 +1,32 @@
+# Parity suite: Angular 12 (baseline) vs Angular 22 (upgraded)
+
+The same Playwright specs run against the legacy Angular 12 build and the upgraded Angular 22 build.
+They assert what a user sees (item order, sort toggles, the like log, the users list from the API, the
+unknown-route shell) and capture full-page screenshots of each key page.
+
+## Run it
+
+```bash
+# baseline: Angular 12 checkout of master, served on :4000 (Node >=17 needs NODE_OPTIONS=--openssl-legacy-provider)
+# upgraded: this branch, `npx ng serve --port 4200`
+cd parity && npm ci && npx playwright install chromium
+npx playwright test        # 9 specs x 2 projects (baseline, upgraded)
+node compose-report.mjs    # writes report/<page>.png side by side + report/diff.json
+```
+
+`BASELINE_URL` / `UPGRADED_URL` override the default ports.
+
+## Latest result
+
+18/18 specs pass (9 baseline + 9 upgraded). Pixel difference per page (baseline left, upgraded right):
+
+| Page | Pixel diff | Side by side |
+| --- | --- | --- |
+| `/shop` | 0.35% | [shop.png](report/shop.png) |
+| `/shop` sorted by name ↓ | 0.35% | [shop-name-desc.png](report/shop-name-desc.png) |
+| `/shop` sorted by price ↑ | 0.34% | [shop-price-asc.png](report/shop-price-asc.png) |
+| `/users` before loading | 0.14% | [users-empty.png](report/users-empty.png) |
+| `/users` after loading (mocked API) | 0.24% | [users-loaded.png](report/users-loaded.png) |
+
+The remaining difference is font anti-aliasing inside Angular Material's MDC-based card and button
+components; card sizes, positions and text are the same.
