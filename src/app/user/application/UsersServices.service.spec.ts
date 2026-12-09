@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { HttpClient, HttpErrorResponse, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
 import { UsersServices } from './UsersServices';
 
 describe('UsersServices', () => {
@@ -11,7 +11,7 @@ describe('UsersServices', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
     imports: [],
-    providers: [UsersServices, provideHttpClient(withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [UsersServices, provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
 });
 
     service = TestBed.inject(UsersServices);
