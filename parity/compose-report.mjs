@@ -1,10 +1,11 @@
 // Builds parity/report/<page>.png (baseline left, upgraded right) and prints the pixel-diff % per page.
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'fs';
 import { join } from 'path';
+import { fileURLToPath } from 'url';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
 
-const root = new URL('./report/', import.meta.url).pathname;
+const root = fileURLToPath(new URL('./report/', import.meta.url));
 const shots = join(root, 'shots');
 const pad = 40, gap = 24, labelH = 32;
 const rows = [];
