@@ -1,6 +1,6 @@
 # AngularJasmineKarmaDemo
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.1.3.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.1.3 and now runs on Angular 22. It needs Node.js `^22.22.3`, `^24.15.0` or `>=26` (an `.nvmrc` pins 22.23).
 
 <br />
 
