@@ -31,5 +31,6 @@ node compose-report.mjs    # writes report/<page>.png side by side + report/diff
 | `/users` before loading | 0.14% | [users-empty.png](report/users-empty.png) |
 | `/users` after loading (mocked API) | 0.24% | [users-loaded.png](report/users-loaded.png) |
 
-The remaining difference is font anti-aliasing inside Angular Material's MDC-based card and button
-components; card sizes, positions and text are the same.
+Layout, card sizes, positions and text are the same. The remaining differences are cosmetic: plain text
+renders slightly wider on Angular 22 (the top banner line ends about 8 px farther right), and Angular
+Material's MDC-based cards and buttons differ slightly in anti-aliasing, elevation shadow and fill.
