@@ -18,6 +18,9 @@ node compose-report.mjs    # writes report/<page>.png side by side + report/diff
 ```
 
 `BASELINE_URL` / `UPGRADED_URL` override the default ports.
+To check the optimized production chunks of the lazy routes, serve the upgraded app with
+`npx ng serve --configuration production --port 4300` and run
+`UPGRADED_URL=http://localhost:4300 npm run test:upgraded` (9/9 pass).
 
 ## Latest result
 
