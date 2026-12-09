@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
-import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpClient, HttpErrorResponse, provideHttpClient, withXhr } from '@angular/common/http';
 import { UsersServices } from './UsersServices';
 
 describe('UsersServices', () => {
@@ -10,9 +10,9 @@ describe('UsersServices', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [UsersServices]
-    });
+    imports: [],
+    providers: [UsersServices, provideHttpClient(withXhr()), provideHttpClientTesting()]
+});
 
     service = TestBed.inject(UsersServices);
     httpMock = TestBed.inject(HttpTestingController);
@@ -56,7 +56,7 @@ describe('UsersServices', () => {
       ];
 
       // Act
-      service.getUsers().subscribe((users) => {
+      service.getUsers().subscribe((users: any) => {
         // Assert
         expect(users).toEqual(mockUsers);
         expect(users.length).toBe(3);
@@ -72,7 +72,7 @@ describe('UsersServices', () => {
       const mockUsers: any[] = [];
 
       // Act
-      service.getUsers().subscribe((users) => {
+      service.getUsers().subscribe((users: any) => {
         // Assert
         expect(users).toEqual([]);
         expect(users.length).toBe(0);
@@ -101,12 +101,12 @@ describe('UsersServices', () => {
       ];
 
       // Act
-      service.getUsers().subscribe((users) => {
+      service.getUsers().subscribe((users: any) => {
         // Assert - verify the data structure
         expect(Array.isArray(users)).toBeTrue();
-        expect(users[0]).toHaveProperty('id');
-        expect(users[0]).toHaveProperty('name');
-        expect(users[0]).toHaveProperty('email');
+        expect(users[0].id).toBeDefined();
+        expect(users[0].name).toBeDefined();
+        expect(users[0].email).toBeDefined();
         expect(users[0].id).toBe(1);
         expect(users[0].name).toBe('Leanne Graham');
       });
@@ -182,7 +182,7 @@ describe('UsersServices', () => {
 
       // Mock the network error
       const req = httpMock.expectOne('https://jsonplaceholder.typicode.com/users');
-      req.error(new ErrorEvent('Network Error'));
+      req.error(new ProgressEvent('error'), { status: 0, statusText: 'Network Error' });
     });
 
     it('should handle 403 Forbidden error', () => {
@@ -211,12 +211,12 @@ describe('UsersServices', () => {
       let responseCount = 0;
 
       // Act
-      service.getUsers().subscribe((users) => {
+      service.getUsers().subscribe((users: any) => {
         responseCount++;
         expect(users).toEqual(mockUsers1);
       });
 
-      service.getUsers().subscribe((users) => {
+      service.getUsers().subscribe((users: any) => {
         responseCount++;
         expect(users).toEqual(mockUsers2);
       });

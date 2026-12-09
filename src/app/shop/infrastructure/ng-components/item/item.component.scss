@@ -1,6 +1,42 @@
 .card {
+    display: block;
+    box-sizing: content-box;
+    padding: 16px;
+    border-radius: 4px;
+    font-family: inherit;
+    letter-spacing: normal;
     border: 0.1rem solid lightgrey;
     box-shadow: 0.3rem 0.3rem lightgrey;
     margin-top: 1rem;
     width: 90%;
+}
+
+.card mat-card-header {
+    padding: 0;
+}
+
+.card ::ng-deep .mat-mdc-card-header-text {
+    margin: 0 16px;
+}
+
+.card mat-card-title {
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 20px;
+    letter-spacing: normal;
+    margin-bottom: 12px;
+}
+
+.card mat-card-content {
+    padding: 0;
+
+    > :first-child {
+        margin-top: 0;
+    }
+}
+
+.card .mat-mdc-icon-button {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
 }

@@ -1,6 +1,6 @@
 # AngularJasmineKarmaDemo
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.1.3.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 12.1.3 and now runs on Angular 22. It needs Node.js `^22.22.3`, `^24.15.0` or `>=26` (an `.nvmrc` pins 22.23). Supported browsers follow [Angular 22's browser support](https://angular.dev/reference/versions#browser-support), so Safari 13/14 and other browsers older than that are no longer supported.
 
 <br />
 
@@ -26,7 +26,7 @@ It is intended to be an introduction to unit testing with jasmine, providing inf
 
 > Karma: is a test runner, it allows us to run the test suite. It's developed by Google.
 
-> Both, Jasmine and Karma, come preinstalled and preconfigured in an Angular project created with Angular CLI.
+> Jasmine and Karma came preinstalled in projects created with Angular CLI up to v20; new projects now default to Vitest. This demo keeps Jasmine and Karma through the explicit `@angular/build:karma` test target in `angular.json`.
 
 > The Unit Tests must be coded in component-name.**spec.ts** files, so that Karma can find them.
 

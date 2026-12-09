@@ -1,0 +1,22 @@
+[
+  {
+    "page": "shop-name-desc",
+    "pct": "0.35"
+  },
+  {
+    "page": "shop-price-asc",
+    "pct": "0.34"
+  },
+  {
+    "page": "shop",
+    "pct": "0.35"
+  },
+  {
+    "page": "users-empty",
+    "pct": "0.14"
+  },
+  {
+    "page": "users-loaded",
+    "pct": "0.24"
+  }
+]

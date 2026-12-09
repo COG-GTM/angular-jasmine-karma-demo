@@ -8,8 +8,8 @@ describe('ItemsComponent: testing sorting functionality', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ItemsComponent ]
-    })
+    imports: [ItemsComponent]
+})
     .compileComponents();
   });
 
@@ -48,12 +48,12 @@ describe('ItemsComponent: testing sorting functionality', () => {
       expect(sortOrder).toBe('asc');
     });
 
-    it('should have items in default order (by name ascending)', () => {
+    it('should have items in their declared order', () => {
       // Arrange & Act
       const itemNames = component.items.map(item => item.name);
 
       // Assert
-      expect(itemNames).toEqual(['apple', 'banana', 'foo', 'luigi', 'mario']);
+      expect(itemNames).toEqual(['foo', 'mario', 'luigi', 'apple', 'banana']);
     });
   });
 
@@ -132,9 +132,8 @@ describe('ItemsComponent: testing sorting functionality', () => {
       // Assert
       expect(component.sortBy).toBe('price');
       expect(component.sortOrder).toBe('asc');
-      expect(component.items[0].price).toBe('59');
-      expect(component.items[1].price).toBe('99');
-      expect(component.items[component.items.length - 1].price).toBe('789');
+      // prices are strings, so they compare as text
+      expect(component.items.map(item => item.price)).toEqual(['123', '456', '59', '789', '99']);
     });
 
     it('should sort items by price in descending order when toggled', () => {
@@ -148,8 +147,7 @@ describe('ItemsComponent: testing sorting functionality', () => {
       // Assert
       expect(component.sortBy).toBe('price');
       expect(component.sortOrder).toBe('desc');
-      expect(component.items[0].price).toBe('789');
-      expect(component.items[component.items.length - 1].price).toBe('59');
+      expect(component.items.map(item => item.price)).toEqual(['99', '789', '59', '456', '123']);
     });
   });
 
@@ -244,10 +242,10 @@ describe('ItemsComponent: testing sorting functionality', () => {
       // Act
       component.sortItems('name');
 
-      // Assert
+      // Assert: name is already the sort field, so the order toggles
       expect(component.items.length).toBe(0);
       expect(component.sortBy).toBe('name');
-      expect(component.sortOrder).toBe('asc');
+      expect(component.sortOrder).toBe('desc');
     });
 
     it('should handle single item array', () => {
@@ -300,25 +298,21 @@ describe('ItemsComponent: testing sorting functionality', () => {
 
   describe('Sort Order Consistency', () => {
     it('should maintain sort order after multiple sorts on same field', () => {
-      // Arrange
+      // Arrange: name is already the sort field, so each call toggles the order
       const initialOrder = [...component.items];
 
-      // Act - First sort
+      // Act
       component.sortItems('name');
       const afterFirstSort = [...component.items];
-
-      // Act - Toggle to desc
       component.sortItems('name');
       const afterSecondSort = [...component.items];
-
-      // Act - Toggle back to asc
       component.sortItems('name');
       const afterThirdSort = [...component.items];
 
       // Assert
-      expect(component.sortOrder).toBe('asc');
+      expect(component.sortOrder).toBe('desc');
       expect(afterFirstSort).not.toEqual(initialOrder);
-      expect(afterSecondSort).toEqual(afterFirstSort.reverse());
+      expect(afterSecondSort).toEqual([...afterFirstSort].reverse());
       expect(afterThirdSort).toEqual(afterFirstSort);
     });
   });

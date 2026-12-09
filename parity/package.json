@@ -1,0 +1,15 @@
+{
+  "name": "angular-jasmine-karma-demo-parity",
+  "private": true,
+  "scripts": {
+    "test": "node -e \"require('fs').rmSync('report/shots',{recursive:true,force:true})\" && playwright test",
+    "test:baseline": "playwright test --project=baseline",
+    "test:upgraded": "playwright test --project=upgraded",
+    "report": "node compose-report.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "pixelmatch": "^7.1.0",
+    "pngjs": "^7.0.0"
+  }
+}
