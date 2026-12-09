@@ -7,10 +7,11 @@ unknown-route shell) and capture full-page screenshots of each key page.
 ## Run it
 
 ```bash
-# baseline: Angular 12 checkout of master, served on :4000 (Node >=17 needs NODE_OPTIONS=--openssl-legacy-provider)
+# baseline: Angular 12 at commit de7e623 (master plus the behavior-neutral import fix; master itself does not build),
+#   e.g. `git worktree add ../baseline de7e623`, served on :4000 (Node >=17 needs NODE_OPTIONS=--openssl-legacy-provider)
 # upgraded: this branch, `npx ng serve --port 4200`
 cd parity && npm ci && npx playwright install chromium
-npx playwright test        # 9 specs x 2 projects (baseline, upgraded)
+npm test                   # clears report/shots, then 9 specs x 2 projects (baseline, upgraded)
 node compose-report.mjs    # writes report/<page>.png side by side + report/diff.json
 ```
 
