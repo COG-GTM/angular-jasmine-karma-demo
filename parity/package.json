@@ -8,7 +8,7 @@
     "report": "node compose-report.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.57.0",
+    "@playwright/test": "1.65.2",
     "pixelmatch": "^7.1.0",
     "pngjs": "^7.0.0"
   }
