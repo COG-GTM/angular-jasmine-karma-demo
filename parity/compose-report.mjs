@@ -12,7 +12,7 @@ const rows = [];
 
 for (const file of readdirSync(join(shots, 'baseline')).sort()) {
   const upgradedPath = join(shots, 'upgraded', file);
-  if (!existsSync(upgradedPath)) continue;
+  if (!existsSync(upgradedPath)) throw new Error(`No upgraded screenshot for ${file}; run both projects (npm test) first.`);
   const a = PNG.sync.read(readFileSync(join(shots, 'baseline', file)));
   const b = PNG.sync.read(readFileSync(upgradedPath));
   const w = Math.max(a.width, b.width), h = Math.max(a.height, b.height);
