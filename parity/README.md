@@ -6,6 +6,8 @@ unknown-route shell) and capture full-page screenshots of each key page.
 
 ## Run it
 
+The Playwright runner needs Node 20 or newer (separate from the Node version each app is served with).
+
 ```bash
 # baseline: Angular 12 at commit de7e623 (master plus the behavior-neutral import fix; master itself does not build),
 #   e.g. `git worktree add ../baseline de7e623`, served on :4000 (Node >=17 needs NODE_OPTIONS=--openssl-legacy-provider)
