@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { HttpClient, HttpErrorResponse, provideHttpClient, withInterceptorsFromDi, withXhr } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, provideHttpClient, withXhr } from '@angular/common/http';
 import { UsersServices } from './UsersServices';
 
 describe('UsersServices', () => {
@@ -11,7 +11,7 @@ describe('UsersServices', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
     imports: [],
-    providers: [UsersServices, provideHttpClient(withXhr(), withInterceptorsFromDi()), provideHttpClientTesting()]
+    providers: [UsersServices, provideHttpClient(withXhr()), provideHttpClientTesting()]
 });
 
     service = TestBed.inject(UsersServices);
@@ -182,7 +182,7 @@ describe('UsersServices', () => {
 
       // Mock the network error
       const req = httpMock.expectOne('https://jsonplaceholder.typicode.com/users');
-      req.error(new ErrorEvent('Network Error'));
+      req.error(new ProgressEvent('error'), { status: 0, statusText: 'Network Error' });
     });
 
     it('should handle 403 Forbidden error', () => {
