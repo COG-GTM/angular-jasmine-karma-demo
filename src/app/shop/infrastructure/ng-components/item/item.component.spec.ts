@@ -23,8 +23,8 @@ describe('ItemComponent: testing basic component creation', () => {
       que desea probar. Separa el componente a testear de su propio módulo de aplicación 
       y lo conecta a un módulo de prueba Angular de construcción dinámica adaptado específicamente para estas pruebas. */
       await TestBed.configureTestingModule({
-         declarations: [ItemComponent]
-      })
+    imports: [ItemComponent]
+})
          .compileComponents();
    });
 
@@ -57,21 +57,21 @@ describe('ItemComponent: testing basic component creation', () => {
    it('should accept name input', () => {
       fixture.componentRef.setInput('name', 'Test Item');
       fixture.detectChanges();
-      expect(component.name).toEqual('Test Item');
+      expect(component.name()).toEqual('Test Item');
    });
 
    // Test for @Input properties - description
    it('should accept description input', () => {
       fixture.componentRef.setInput('description', 'Test Description');
       fixture.detectChanges();
-      expect(component.description).toEqual('Test Description');
+      expect(component.description()).toEqual('Test Description');
    });
 
    // Test for @Input properties - price
    it('should accept price input', () => {
       fixture.componentRef.setInput('price', '100');
       fixture.detectChanges();
-      expect(component.price).toEqual('100');
+      expect(component.price()).toEqual('100');
    });
 
    // Test for the like() method
