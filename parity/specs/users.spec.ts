@@ -35,5 +35,5 @@ test('unknown route renders the shell only', async ({ page }) => {
   await page.goto('/does-not-exist');
   await expect(page.getByText('angular-jasmine-karma-demo app is running!')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Shop Items' })).toHaveCount(0);
-  await expect.poll(() => errors.join('\n')).toContain('Cannot match any routes');
+  await expect.poll(() => errors.join('\n')).toMatch(/Cannot match any routes|NG04002/);
 });
