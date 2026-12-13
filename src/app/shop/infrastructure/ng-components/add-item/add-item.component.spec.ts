@@ -10,9 +10,8 @@ describe('AddItemComponent: testing form validation', () => {
 
    beforeEach(async () => {
       await TestBed.configureTestingModule({
-         declarations: [AddItemComponent],
-         imports: [FormsModule, ReactiveFormsModule]
-      })
+    imports: [FormsModule, ReactiveFormsModule, AddItemComponent]
+})
          .compileComponents();
    });
 
@@ -34,14 +33,14 @@ describe('AddItemComponent: testing form validation', () => {
    });
 
    it('form should be valid when all fields are filled', () => {
-      component.form.controls['name'].setValue('foo');
-      component.form.controls['description'].setValue('bar');
-      component.form.controls['price'].setValue('33');
+      component.form.controls['name'].setValue('Capital IQ Pro');
+      component.form.controls['description'].setValue('Market Intelligence');
+      component.form.controls['price'].setValue('24000');
       expect(component.form.valid).toBeTruthy();
    });
 
    it('form should be invalid when only name is filled', () => {
-      component.form.controls['name'].setValue('foo');
+      component.form.controls['name'].setValue('Capital IQ Pro');
       component.form.controls['description'].setValue('');
       component.form.controls['price'].setValue('');
       expect(component.form.valid).toBeFalsy();
@@ -49,7 +48,7 @@ describe('AddItemComponent: testing form validation', () => {
 
    it('form should be invalid when only description is filled', () => {
       component.form.controls['name'].setValue('');
-      component.form.controls['description'].setValue('bar');
+      component.form.controls['description'].setValue('Market Intelligence');
       component.form.controls['price'].setValue('');
       expect(component.form.valid).toBeFalsy();
    });
@@ -57,7 +56,7 @@ describe('AddItemComponent: testing form validation', () => {
    it('form should be invalid when only price is filled', () => {
       component.form.controls['name'].setValue('');
       component.form.controls['description'].setValue('');
-      component.form.controls['price'].setValue('33');
+      component.form.controls['price'].setValue('24000');
       expect(component.form.valid).toBeFalsy();
    });
 
@@ -94,9 +93,9 @@ describe('AddItemComponent: testing form validation', () => {
       let saveItemButton = fixture.debugElement.query(By.css('button')).nativeElement;
       spyOn(component, 'saveItem');
       
-      component.form.controls['name'].setValue('foo');
-      component.form.controls['description'].setValue('bar');
-      component.form.controls['price'].setValue('33');
+      component.form.controls['name'].setValue('Capital IQ Pro');
+      component.form.controls['description'].setValue('Market Intelligence');
+      component.form.controls['price'].setValue('24000');
       fixture.detectChanges();
 
       saveItemButton.click();
@@ -115,9 +114,9 @@ describe('AddItemComponent: testing form validation', () => {
    });
 
    it('button should be enabled when form is valid', () => {
-      component.form.controls['name'].setValue('foo');
-      component.form.controls['description'].setValue('bar');
-      component.form.controls['price'].setValue('33');
+      component.form.controls['name'].setValue('Capital IQ Pro');
+      component.form.controls['description'].setValue('Market Intelligence');
+      component.form.controls['price'].setValue('24000');
       fixture.detectChanges();
       
       const saveButton = fixture.debugElement.query(By.css('button')).nativeElement;

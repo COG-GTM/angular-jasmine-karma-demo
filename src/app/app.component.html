@@ -1,2 +1,44 @@
-<span>{{ title }} app is running!</span>
-<router-outlet></router-outlet>
+<header class="sp-header">
+  <div class="sp-container sp-header__top">
+    <a class="sp-header__logo" routerLink="/shop">
+      <img src="assets/sp-global-logo.png" alt="S&P Global">
+    </a>
+    <span class="sp-header__explore">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg>
+      Explore S&amp;P Global
+    </span>
+    <div class="sp-header__util">
+      <span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5" fill="none" stroke-width="1.8"/><line x1="10.2" y1="10.2" x2="15" y2="15" stroke-width="1.8"/></svg>Search</span>
+      <span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke-width="1.4"/><ellipse cx="8" cy="8" rx="3" ry="7" fill="none" stroke-width="1.4"/><line x1="1" y1="8" x2="15" y2="8" stroke-width="1.4"/></svg>EN</span>
+      <span>Support</span>
+    </div>
+  </div>
+  <div class="sp-header__band">
+    <nav class="sp-container sp-header__nav" aria-label="Main">
+      <a class="sp-nav-item" routerLink="/shop" routerLinkActive="active">Find Products ▾</a>
+      <span class="sp-nav-item">Research &amp; Insights ▾</span>
+      <a class="sp-nav-item" routerLink="/users" routerLinkActive="active">Who We Are ▾</a>
+      <a class="sp-btn" href="https://www.spglobal.com/en/contact-us" target="_blank" rel="noopener">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="sp-footer">
+  <div class="sp-container">
+    <div class="sp-footer__cols">
+      <div><h3>S&amp;P Global Market Intelligence</h3><p>Capital IQ Pro, company financials and peer analysis</p></div>
+      <div><h3>S&amp;P Global Ratings</h3><p>Credit ratings, research and RatingsDirect</p></div>
+      <div><h3>S&amp;P Global Energy</h3><p>Platts price assessments, crude and LNG benchmarks</p></div>
+      <div><h3>S&amp;P Dow Jones Indices</h3><p>S&amp;P 500 and sector indices</p></div>
+      <div><h3>S&amp;P Global Mobility</h3><p>Automotive forecasting and vehicle data</p></div>
+    </div>
+    <div class="sp-footer__bottom">
+      <strong>© 2026 S&amp;P Global. Essential Intelligence.</strong>
+      <span class="sp-footer__demo">Demo only, not affiliated with S&amp;P Global. Build: {{ title }}</span>
+    </div>
+  </div>
+</footer>
