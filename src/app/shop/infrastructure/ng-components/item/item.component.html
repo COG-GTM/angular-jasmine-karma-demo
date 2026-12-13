@@ -1,11 +1,11 @@
 <mat-card appearance="outlined" class="card sp-card">
-    <span class="sp-eyebrow">{{ description }}</span>
+    <span class="sp-eyebrow">{{ description() }}</span>
     <mat-card-header>
-        <mat-card-title>{{ name }}</mat-card-title>
+        <mat-card-title>{{ name() }}</mat-card-title>
     </mat-card-header>
     <mat-card-content>
-        <p class="sp-card__price">USD {{ price }} / year</p>
-        <p class="sp-meta">Annual enterprise licence — S&amp;P Global {{ description }}</p>
+        <p class="sp-card__price">USD {{ price() }} / year</p>
+        <p class="sp-meta">Annual enterprise licence — S&amp;P Global {{ description() }}</p>
         <button mat-icon-button color="warn" aria-label="like" (click)="like()">
             <mat-icon>favorite</mat-icon>
         </button>
