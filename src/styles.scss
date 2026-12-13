@@ -67,6 +67,12 @@ a:hover { color: var(--sp-red); }
 .mat-mdc-raised-button { height: 44px !important; font-size: 16px !important; font-weight: 700 !important; letter-spacing: normal !important; }
 .mat-mdc-raised-button[disabled] { background: var(--sp-muted) !important; }
 .sp-btn:hover, .mat-mdc-raised-button:not([disabled]):hover { background: var(--sp-red-dark) !important; color: #fff !important; }
+/* Keep the Angular 12 legacy button feedback: 10% ripple, no MDC hover/pressed state layer */
+.mat-mdc-raised-button, .mat-mdc-raised-button.mat-warn {
+  --mat-button-protected-ripple-color: rgba(255, 255, 255, 0.1);
+  --mat-button-protected-hover-state-layer-opacity: 0;
+  --mat-button-protected-pressed-state-layer-opacity: 0;
+}
 
 /* Header */
 .sp-header { background: #fff; border-bottom: 1px solid var(--sp-line); }
@@ -117,6 +123,11 @@ a.sp-nav-item:hover { color: var(--sp-red); }
 .sp-card__price { color: var(--sp-black); font-size: 18px; font-weight: 700; margin: 12px 0 4px; }
 .sp-card .mat-mdc-icon-button { color: var(--sp-red); border-radius: 0; border: 1px solid var(--sp-line); background: #fff; width: 40px; height: 40px; padding: 0; font-size: 14px; font-weight: 500; line-height: 40px; }
 .sp-card .mat-mdc-icon-button .mat-icon { vertical-align: middle; }
+.sp-card .mat-mdc-icon-button {
+  --mat-icon-button-ripple-color: color-mix(in srgb, var(--sp-red) 10%, transparent);
+  --mat-icon-button-hover-state-layer-opacity: 0;
+  --mat-icon-button-pressed-state-layer-opacity: 0;
+}
 
 /* Forms */
 .mat-mdc-form-field .mdc-text-field--filled { border-radius: 0 !important; background: var(--sp-surface); }
