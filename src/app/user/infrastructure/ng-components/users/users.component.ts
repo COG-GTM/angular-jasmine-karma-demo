@@ -1,4 +1,5 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { NgFor, NgIf } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { EMPTY, Subject } from 'rxjs';
 import { catchError, mergeMap } from 'rxjs/operators';
@@ -9,7 +10,7 @@ import { MatButton } from '@angular/material/button';
     selector: 'app-users',
     templateUrl: './users.component.html',
     styleUrls: ['./users.component.scss'],
-    imports: [MatButton]
+    imports: [NgFor, NgIf, MatButton]
 })
 export class UsersComponent implements OnInit {
    usersServices = inject(UsersServices);

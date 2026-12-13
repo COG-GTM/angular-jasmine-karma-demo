@@ -25,12 +25,10 @@
   </div>
 
   <div class="items-grid">
-    @for (item of items(); track item) {
-      <app-item
-        [name]="item.name"
-        [description]="item.description"
-        [price]="item.price">
-      </app-item>
-    }
+    <app-item *ngFor="let item of items()"
+      [name]="item.name"
+      [description]="item.description"
+      [price]="item.price">
+    </app-item>
   </div>
 </div>

@@ -1,4 +1,5 @@
 import { Component, OnInit, computed, signal } from '@angular/core';
+import { NgFor } from '@angular/common';
 import { Item } from '../../../domain/item.model';
 import { ItemComponent } from '../item/item.component';
 
@@ -6,7 +7,7 @@ import { ItemComponent } from '../item/item.component';
     selector: 'app-items',
     templateUrl: './items.component.html',
     styleUrls: ['./items.component.scss'],
-    imports: [ItemComponent]
+    imports: [NgFor, ItemComponent]
 })
 export class ItemsComponent implements OnInit {
   readonly items = signal<Item[]>([
