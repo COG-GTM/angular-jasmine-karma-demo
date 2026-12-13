@@ -13,11 +13,11 @@ git worktree add ../baseline <feat(brand) sha>
 cd ../baseline && nvm use 14 && npm install && npx ng serve --port 4000
 # wait with: curl -H "Accept: text/html" http://localhost:4000/shop  (deep links 404 without it)
 
-# upgraded (Node 20, Angular 21) in another terminal
-nvm use 20 && npm ci && npx ng serve --port 4200
+# upgraded (Angular 21 needs Node ^20.19, ^22.12 or >=24) in another terminal
+nvm use 20.19 && npm ci && npx ng serve --port 4200
 
 # suite (Node 18+; Playwright does not run on Node 14)
-nvm use 20
+nvm use 20.19
 cd parity && npm install && npx playwright install chromium
 npm test            # both projects
 npm run report      # side-by-side shots + report/README.md
