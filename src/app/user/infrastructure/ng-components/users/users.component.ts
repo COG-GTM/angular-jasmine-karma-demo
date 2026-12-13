@@ -1,4 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { EMPTY, Subject } from 'rxjs';
+import { catchError, switchMap } from 'rxjs/operators';
 import { UsersServices } from '../../../application/UsersServices';
 import { MatButton } from '@angular/material/button';
 
@@ -11,8 +14,16 @@ import { MatButton } from '@angular/material/button';
 export class UsersComponent implements OnInit {
    usersServices = inject(UsersServices);
 
+   private readonly loadUsers$ = new Subject<void>();
 
-   users:any = [];
+   readonly users = toSignal<any, any[]>(
+      this.loadUsers$.pipe(
+         switchMap(() => this.usersServices.getUsers().pipe(
+            catchError(error => { console.error(error); return EMPTY; })
+         ))
+      ),
+      { initialValue: [] }
+   );
 
    readonly roles = [
       { title: 'Head of Credit Research', division: 'S&P Global Ratings' },
@@ -32,6 +43,6 @@ export class UsersComponent implements OnInit {
 
    getUsers() {
       console.info('getUsers');
-      this.usersServices.getUsers().subscribe(users => {this.users = users});
+      this.loadUsers$.next();
    }
 }
