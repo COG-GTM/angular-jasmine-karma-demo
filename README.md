@@ -55,9 +55,9 @@ https://en.wikipedia.org/wiki/Test_double
     ```
 2. Act: which should be the invocation of the method being tested
     ``` js
-    component.form.controls['name'].setValue('foo');
-    component.form.controls['description'].setValue('bar');
-    component.form.controls['price'].setValue('33');
+    component.form.controls['name'].setValue('Capital IQ Pro');
+    component.form.controls['description'].setValue('Market Intelligence');
+    component.form.controls['price'].setValue('24000');
     ``` 
 3. Assert: check whether the expectations were met.
     ``` js

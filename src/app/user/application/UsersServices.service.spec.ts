@@ -206,8 +206,8 @@ describe('UsersServices', () => {
 
     it('should handle multiple concurrent requests', () => {
       // Arrange
-      const mockUsers1 = [{ id: 1, name: 'User 1' }];
-      const mockUsers2 = [{ id: 2, name: 'User 2' }];
+      const mockUsers1 = [{ id: 1, name: 'Leanne Graham' }];
+      const mockUsers2 = [{ id: 2, name: 'Ervin Howell' }];
       let responseCount = 0;
 
       // Act
