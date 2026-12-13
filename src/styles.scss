@@ -65,6 +65,8 @@ a:hover { color: var(--sp-red); }
   cursor: pointer;
 }
 .mat-mdc-raised-button { height: 44px !important; font-size: 16px !important; font-weight: 700 !important; letter-spacing: normal !important; }
+/* Legacy .mat-raised-button hover fade; MDC only transitions box-shadow (its component styles load later, hence .mdc-button) */
+.mdc-button.mat-mdc-raised-button { transition: background 400ms cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 280ms cubic-bezier(0.4, 0, 0.2, 1); }
 .mat-mdc-raised-button[disabled] { background: var(--sp-muted) !important; }
 .sp-btn:hover, .mat-mdc-raised-button:not([disabled]):hover { background: var(--sp-red-dark) !important; color: #fff !important; }
 /* Keep the Angular 12 legacy button feedback: 10% ripple, no MDC hover/pressed state layer */
