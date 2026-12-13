@@ -25,3 +25,7 @@ npm run report      # side-by-side shots + report/README.md
 
 `retries: 2` is set because the Leaders flow calls the public jsonplaceholder.typicode.com API.
 Screenshot specs mock that API with `fixtures/leaders.json` so the captures are deterministic.
+
+Visual drift fails the run: the `visual-diff` project runs after `baseline` and `upgraded` and fails if any
+full-page screenshot pair differs by more than `MAX_PIXEL_DIFF_PCT` (default `0.1`%). `npm run report` applies
+the same threshold and exits non-zero, so the CI report step fails too.

@@ -40,7 +40,9 @@
         "id": "baseline",
         "name": "baseline",
         "testDir": "/home/ubuntu/repos/angular-jasmine-karma-demo/parity/tests",
-        "testIgnore": [],
+        "testIgnore": [
+          "/visual-diff\\.spec\\.ts/"
+        ],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
         ],
@@ -54,9 +56,25 @@
         "id": "upgraded",
         "name": "upgraded",
         "testDir": "/home/ubuntu/repos/angular-jasmine-karma-demo/parity/tests",
-        "testIgnore": [],
+        "testIgnore": [
+          "/visual-diff\\.spec\\.ts/"
+        ],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/ubuntu/repos/angular-jasmine-karma-demo/parity/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {},
+        "id": "visual-diff",
+        "name": "visual-diff",
+        "testDir": "/home/ubuntu/repos/angular-jasmine-karma-demo/parity/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "/visual-diff\\.spec\\.ts/"
         ],
         "timeout": 30000
       }
@@ -90,82 +108,18 @@
                   "timeout": 30000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 2244,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:51:54.159Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "0f5d2cf32e1a677851bd-1cd31ef5a713764e3fd0",
-              "file": "button-feedback.spec.ts",
-              "line": 31,
-              "column": 7
-            },
-            {
-              "title": "like: no hover overlay, 10% sp-red ripple while pressed",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 2136,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:51:56.465Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "0f5d2cf32e1a677851bd-1f6dbd0747cd4a084146",
-              "file": "button-feedback.spec.ts",
-              "line": 38,
-              "column": 7
-            },
-            {
-              "title": "Get Leaders: sp-red, darker on hover, 10% white ripple while pressed",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
                   "projectId": "upgraded",
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 2110,
+                      "duration": 2112,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:07.725Z",
+                      "startTime": "2026-12-13T19:12:41.167Z",
                       "attachments": []
                     }
                   ],
@@ -178,6 +132,38 @@
               "column": 7
             },
             {
+              "title": "Get Leaders: hover fill fades in (legacy 400ms background transition), not a snap",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "upgraded",
+                  "projectName": "upgraded",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "status": "passed",
+                      "duration": 848,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:12:43.332Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0f5d2cf32e1a677851bd-0c9151daa6e09b4c1216",
+              "file": "button-feedback.spec.ts",
+              "line": 38,
+              "column": 7
+            },
+            {
               "title": "like: no hover overlay, 10% sp-red ripple while pressed",
               "ok": true,
               "tags": [],
@@ -190,14 +176,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 2119,
+                      "duration": 2051,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:09.900Z",
+                      "startTime": "2026-12-13T19:12:44.183Z",
                       "attachments": []
                     }
                   ],
@@ -206,7 +192,103 @@
               ],
               "id": "0f5d2cf32e1a677851bd-5b6821463adccc9d1d0b",
               "file": "button-feedback.spec.ts",
+              "line": 56,
+              "column": 7
+            },
+            {
+              "title": "Get Leaders: sp-red, darker on hover, 10% white ripple while pressed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 2201,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:12:53.184Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0f5d2cf32e1a677851bd-1cd31ef5a713764e3fd0",
+              "file": "button-feedback.spec.ts",
+              "line": 31,
+              "column": 7
+            },
+            {
+              "title": "Get Leaders: hover fill fades in (legacy 400ms background transition), not a snap",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 905,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:12:55.438Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0f5d2cf32e1a677851bd-b8c2ea3ade5b2a4b2db6",
+              "file": "button-feedback.spec.ts",
               "line": 38,
+              "column": 7
+            },
+            {
+              "title": "like: no hover overlay, 10% sp-red ripple while pressed",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 2134,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:12:56.345Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0f5d2cf32e1a677851bd-1f6dbd0747cd4a084146",
+              "file": "button-feedback.spec.ts",
+              "line": 56,
               "column": 7
             }
           ]
@@ -235,242 +317,18 @@
                   "timeout": 30000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 468,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:51:58.610Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "16020e639467a5cf1782-96f657d7ef19e2fc4d50",
-              "file": "featured-products.spec.ts",
-              "line": 13,
-              "column": 7
-            },
-            {
-              "title": "sort controls start on Name ↑ while the cards stay in catalogue order",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 359,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:51:59.082Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "16020e639467a5cf1782-574ab4f680ea84a83b07",
-              "file": "featured-products.spec.ts",
-              "line": 27,
-              "column": 7
-            },
-            {
-              "title": "sort by name: first click descends, second ascends",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 455,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:51:59.444Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "16020e639467a5cf1782-a7667f6a35384535eb89",
-              "file": "featured-products.spec.ts",
-              "line": 36,
-              "column": 7
-            },
-            {
-              "title": "sort by division (description)",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 407,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:51:59.903Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "16020e639467a5cf1782-0f60b52a2266eb363a96",
-              "file": "featured-products.spec.ts",
-              "line": 48,
-              "column": 7
-            },
-            {
-              "title": "sort by price compares the price label as text",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 428,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:00.314Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "16020e639467a5cf1782-0169e715b432c3ce20f2",
-              "file": "featured-products.spec.ts",
-              "line": 57,
-              "column": 7
-            },
-            {
-              "title": "switching sort field restarts ascending",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 520,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:00.744Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "16020e639467a5cf1782-7bbbdf1c09287028cd80",
-              "file": "featured-products.spec.ts",
-              "line": 69,
-              "column": 7
-            },
-            {
-              "title": "like button records the product",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 417,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:01.268Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "16020e639467a5cf1782-b865236c6d372aafe6eb",
-              "file": "featured-products.spec.ts",
-              "line": 79,
-              "column": 7
-            },
-            {
-              "title": "shows the page intro and every product card",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
                   "projectId": "upgraded",
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 461,
+                      "duration": 390,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:12.027Z",
+                      "startTime": "2026-12-13T19:12:46.241Z",
                       "attachments": []
                     }
                   ],
@@ -495,14 +353,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 364,
+                      "duration": 304,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:12.492Z",
+                      "startTime": "2026-12-13T19:12:46.634Z",
                       "attachments": []
                     }
                   ],
@@ -527,14 +385,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 445,
+                      "duration": 360,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:12.859Z",
+                      "startTime": "2026-12-13T19:12:46.941Z",
                       "attachments": []
                     }
                   ],
@@ -559,14 +417,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 393,
+                      "duration": 310,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:13.308Z",
+                      "startTime": "2026-12-13T19:12:47.304Z",
                       "attachments": []
                     }
                   ],
@@ -591,14 +449,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 414,
+                      "duration": 349,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:13.704Z",
+                      "startTime": "2026-12-13T19:12:47.617Z",
                       "attachments": []
                     }
                   ],
@@ -623,14 +481,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 496,
+                      "duration": 403,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:14.122Z",
+                      "startTime": "2026-12-13T19:12:47.968Z",
                       "attachments": []
                     }
                   ],
@@ -655,14 +513,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 386,
+                      "duration": 299,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:14.621Z",
+                      "startTime": "2026-12-13T19:12:48.374Z",
                       "attachments": []
                     }
                   ],
@@ -670,6 +528,230 @@
                 }
               ],
               "id": "16020e639467a5cf1782-7e12e75aeec0fde34ab4",
+              "file": "featured-products.spec.ts",
+              "line": 79,
+              "column": 7
+            },
+            {
+              "title": "shows the page intro and every product card",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 410,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:12:58.485Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16020e639467a5cf1782-96f657d7ef19e2fc4d50",
+              "file": "featured-products.spec.ts",
+              "line": 13,
+              "column": 7
+            },
+            {
+              "title": "sort controls start on Name ↑ while the cards stay in catalogue order",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 314,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:12:58.899Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16020e639467a5cf1782-574ab4f680ea84a83b07",
+              "file": "featured-products.spec.ts",
+              "line": 27,
+              "column": 7
+            },
+            {
+              "title": "sort by name: first click descends, second ascends",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 434,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:12:59.216Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16020e639467a5cf1782-a7667f6a35384535eb89",
+              "file": "featured-products.spec.ts",
+              "line": 36,
+              "column": 7
+            },
+            {
+              "title": "sort by division (description)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 404,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:12:59.653Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16020e639467a5cf1782-0f60b52a2266eb363a96",
+              "file": "featured-products.spec.ts",
+              "line": 48,
+              "column": 7
+            },
+            {
+              "title": "sort by price compares the price label as text",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 380,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:00.059Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16020e639467a5cf1782-0169e715b432c3ce20f2",
+              "file": "featured-products.spec.ts",
+              "line": 57,
+              "column": 7
+            },
+            {
+              "title": "switching sort field restarts ascending",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 492,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:00.443Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16020e639467a5cf1782-7bbbdf1c09287028cd80",
+              "file": "featured-products.spec.ts",
+              "line": 69,
+              "column": 7
+            },
+            {
+              "title": "like button records the product",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 369,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:00.937Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "16020e639467a5cf1782-b865236c6d372aafe6eb",
               "file": "featured-products.spec.ts",
               "line": 79,
               "column": 7
@@ -700,146 +782,18 @@
                   "timeout": 30000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 339,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:01.693Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e16f9766dc59a1d1f496-37a19bfc38971aae49f3",
-              "file": "leaders.spec.ts",
-              "line": 8,
-              "column": 7
-            },
-            {
-              "title": "loads all leaders from the public users API",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 433,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:02.035Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e16f9766dc59a1d1f496-da1a536298e8f32a677a",
-              "file": "leaders.spec.ts",
-              "line": 16,
-              "column": 7
-            },
-            {
-              "title": "maps leaders to S&P titles in order (fixture)",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 412,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:02.470Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e16f9766dc59a1d1f496-deee31b88f2b2993a771",
-              "file": "leaders.spec.ts",
-              "line": 30,
-              "column": 7
-            },
-            {
-              "title": "clicking Get Leaders again replaces the list",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 420,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:02.885Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "e16f9766dc59a1d1f496-e710407c0296bedac27b",
-              "file": "leaders.spec.ts",
-              "line": 44,
-              "column": 7
-            },
-            {
-              "title": "starts empty with an enabled Get Leaders button",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
                   "projectId": "upgraded",
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 324,
+                      "duration": 287,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:15.014Z",
+                      "startTime": "2026-12-13T19:12:48.679Z",
                       "attachments": []
                     }
                   ],
@@ -864,14 +818,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 431,
+                      "duration": 327,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:15.342Z",
+                      "startTime": "2026-12-13T19:12:48.969Z",
                       "attachments": []
                     }
                   ],
@@ -896,14 +850,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 389,
+                      "duration": 310,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:15.776Z",
+                      "startTime": "2026-12-13T19:12:49.298Z",
                       "attachments": []
                     }
                   ],
@@ -928,14 +882,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 415,
+                      "duration": 330,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:16.167Z",
+                      "startTime": "2026-12-13T19:12:49.610Z",
                       "attachments": []
                     }
                   ],
@@ -943,6 +897,134 @@
                 }
               ],
               "id": "e16f9766dc59a1d1f496-53cdbdd03804e1195652",
+              "file": "leaders.spec.ts",
+              "line": 44,
+              "column": 7
+            },
+            {
+              "title": "starts empty with an enabled Get Leaders button",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 369,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:01.312Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e16f9766dc59a1d1f496-37a19bfc38971aae49f3",
+              "file": "leaders.spec.ts",
+              "line": 8,
+              "column": 7
+            },
+            {
+              "title": "loads all leaders from the public users API",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 396,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:01.685Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e16f9766dc59a1d1f496-da1a536298e8f32a677a",
+              "file": "leaders.spec.ts",
+              "line": 16,
+              "column": 7
+            },
+            {
+              "title": "maps leaders to S&P titles in order (fixture)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 372,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:02.083Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e16f9766dc59a1d1f496-deee31b88f2b2993a771",
+              "file": "leaders.spec.ts",
+              "line": 30,
+              "column": 7
+            },
+            {
+              "title": "clicking Get Leaders again replaces the list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 790,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:02.457Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e16f9766dc59a1d1f496-e710407c0296bedac27b",
               "file": "leaders.spec.ts",
               "line": 44,
               "column": 7
@@ -973,178 +1055,18 @@
                   "timeout": 30000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 350,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:03.310Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "5d2868f7d23420c27cca-eafe71c1e204935e8cf8",
-              "file": "navigation.spec.ts",
-              "line": 5,
-              "column": 7
-            },
-            {
-              "title": "header shows the S&P Global logo, utilities and main nav",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 457,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:03.662Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "5d2868f7d23420c27cca-2b9de912dcbc1ab7ef2a",
-              "file": "navigation.spec.ts",
-              "line": 12,
-              "column": 7
-            },
-            {
-              "title": "main nav moves between Featured Products and Leaders",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 441,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:04.121Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "5d2868f7d23420c27cca-0aeb826054c4abb48d5c",
-              "file": "navigation.spec.ts",
-              "line": 25,
-              "column": 7
-            },
-            {
-              "title": "deep link to Leaders loads directly",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 316,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:04.565Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "5d2868f7d23420c27cca-838a04bcf0c3d4f8daab",
-              "file": "navigation.spec.ts",
-              "line": 41,
-              "column": 7
-            },
-            {
-              "title": "footer lists the S&P Global divisions",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 368,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:04.884Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "5d2868f7d23420c27cca-29e20b760b76cc92c014",
-              "file": "navigation.spec.ts",
-              "line": 47,
-              "column": 7
-            },
-            {
-              "title": "root redirects to Featured Products",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
                   "projectId": "upgraded",
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 352,
+                      "duration": 268,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:16.587Z",
+                      "startTime": "2026-12-13T19:12:49.944Z",
                       "attachments": []
                     }
                   ],
@@ -1169,14 +1091,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 382,
+                      "duration": 300,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:16.943Z",
+                      "startTime": "2026-12-13T19:12:50.214Z",
                       "attachments": []
                     }
                   ],
@@ -1201,14 +1123,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 542,
+                      "duration": 350,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:17.327Z",
+                      "startTime": "2026-12-13T19:12:50.516Z",
                       "attachments": []
                     }
                   ],
@@ -1233,14 +1155,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 302,
+                      "duration": 234,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:17.872Z",
+                      "startTime": "2026-12-13T19:12:50.868Z",
                       "attachments": []
                     }
                   ],
@@ -1265,14 +1187,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 368,
+                      "duration": 294,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:18.177Z",
+                      "startTime": "2026-12-13T19:12:51.104Z",
                       "attachments": []
                     }
                   ],
@@ -1280,6 +1202,166 @@
                 }
               ],
               "id": "5d2868f7d23420c27cca-1f548713556676e962ea",
+              "file": "navigation.spec.ts",
+              "line": 47,
+              "column": 7
+            },
+            {
+              "title": "root redirects to Featured Products",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 326,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:03.252Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5d2868f7d23420c27cca-eafe71c1e204935e8cf8",
+              "file": "navigation.spec.ts",
+              "line": 5,
+              "column": 7
+            },
+            {
+              "title": "header shows the S&P Global logo, utilities and main nav",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 328,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:03.580Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5d2868f7d23420c27cca-2b9de912dcbc1ab7ef2a",
+              "file": "navigation.spec.ts",
+              "line": 12,
+              "column": 7
+            },
+            {
+              "title": "main nav moves between Featured Products and Leaders",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 399,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:03.911Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5d2868f7d23420c27cca-0aeb826054c4abb48d5c",
+              "file": "navigation.spec.ts",
+              "line": 25,
+              "column": 7
+            },
+            {
+              "title": "deep link to Leaders loads directly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 271,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:04.314Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5d2868f7d23420c27cca-838a04bcf0c3d4f8daab",
+              "file": "navigation.spec.ts",
+              "line": 41,
+              "column": 7
+            },
+            {
+              "title": "footer lists the S&P Global divisions",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 346,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:04.587Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "5d2868f7d23420c27cca-29e20b760b76cc92c014",
               "file": "navigation.spec.ts",
               "line": 47,
               "column": 7
@@ -1310,146 +1392,18 @@
                   "timeout": 30000,
                   "annotations": [],
                   "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 488,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:05.256Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "677a4938ef65bfc6a6e5-6a819b953cdd5817c07a",
-              "file": "screenshots.spec.ts",
-              "line": 9,
-              "column": 7
-            },
-            {
-              "title": "featured products sorted by price",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 549,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:05.747Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "677a4938ef65bfc6a6e5-880d844714815179c6dc",
-              "file": "screenshots.spec.ts",
-              "line": 16,
-              "column": 7
-            },
-            {
-              "title": "leaders (empty)",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 381,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:06.299Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "677a4938ef65bfc6a6e5-89fa90a7e42393522e36",
-              "file": "screenshots.spec.ts",
-              "line": 24,
-              "column": 7
-            },
-            {
-              "title": "leaders (loaded)",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
-                  "projectId": "baseline",
-                  "projectName": "baseline",
-                  "results": [
-                    {
-                      "workerIndex": 0,
-                      "status": "passed",
-                      "duration": 560,
-                      "errors": [],
-                      "stdout": [],
-                      "stderr": [],
-                      "retry": 0,
-                      "startTime": "2026-12-13T18:52:06.682Z",
-                      "attachments": []
-                    }
-                  ],
-                  "status": "expected"
-                }
-              ],
-              "id": "677a4938ef65bfc6a6e5-adb2d1df553d679254f3",
-              "file": "screenshots.spec.ts",
-              "line": 30,
-              "column": 7
-            },
-            {
-              "title": "featured products",
-              "ok": true,
-              "tags": [],
-              "tests": [
-                {
-                  "timeout": 30000,
-                  "annotations": [],
-                  "expectedStatus": "passed",
                   "projectId": "upgraded",
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 448,
+                      "duration": 340,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:18.550Z",
+                      "startTime": "2026-12-13T19:12:51.402Z",
                       "attachments": []
                     }
                   ],
@@ -1474,14 +1428,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 498,
+                      "duration": 383,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:19.002Z",
+                      "startTime": "2026-12-13T19:12:51.745Z",
                       "attachments": []
                     }
                   ],
@@ -1506,14 +1460,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 362,
+                      "duration": 291,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:19.503Z",
+                      "startTime": "2026-12-13T19:12:52.130Z",
                       "attachments": []
                     }
                   ],
@@ -1538,14 +1492,14 @@
                   "projectName": "upgraded",
                   "results": [
                     {
-                      "workerIndex": 1,
+                      "workerIndex": 0,
                       "status": "passed",
-                      "duration": 499,
+                      "duration": 394,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-12-13T18:52:19.867Z",
+                      "startTime": "2026-12-13T19:12:52.424Z",
                       "attachments": []
                     }
                   ],
@@ -1556,6 +1510,279 @@
               "file": "screenshots.spec.ts",
               "line": 30,
               "column": 7
+            },
+            {
+              "title": "featured products",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 395,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:04.937Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "677a4938ef65bfc6a6e5-6a819b953cdd5817c07a",
+              "file": "screenshots.spec.ts",
+              "line": 9,
+              "column": 7
+            },
+            {
+              "title": "featured products sorted by price",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 449,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:05.334Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "677a4938ef65bfc6a6e5-880d844714815179c6dc",
+              "file": "screenshots.spec.ts",
+              "line": 16,
+              "column": 7
+            },
+            {
+              "title": "leaders (empty)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 334,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:05.785Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "677a4938ef65bfc6a6e5-89fa90a7e42393522e36",
+              "file": "screenshots.spec.ts",
+              "line": 24,
+              "column": 7
+            },
+            {
+              "title": "leaders (loaded)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "baseline",
+                  "projectName": "baseline",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "status": "passed",
+                      "duration": 480,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:06.121Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "677a4938ef65bfc6a6e5-adb2d1df553d679254f3",
+              "file": "screenshots.spec.ts",
+              "line": 30,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "visual-diff.spec.ts",
+      "file": "visual-diff.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Visual diff (baseline vs upgraded full-page screenshots)",
+          "file": "visual-diff.spec.ts",
+          "line": 20,
+          "column": 6,
+          "specs": [
+            {
+              "title": "featured-products: at most 0.1% pixels differ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "visual-diff",
+                  "projectName": "visual-diff",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "status": "passed",
+                      "duration": 95,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:06.983Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b9fdf615ec65fdc84247-5c001a659adb1e9419b4",
+              "file": "visual-diff.spec.ts",
+              "line": 22,
+              "column": 9
+            },
+            {
+              "title": "featured-products-sorted: at most 0.1% pixels differ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "visual-diff",
+                  "projectName": "visual-diff",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "status": "passed",
+                      "duration": 66,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:07.086Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b9fdf615ec65fdc84247-0a4c4b0357b6517dee18",
+              "file": "visual-diff.spec.ts",
+              "line": 22,
+              "column": 9
+            },
+            {
+              "title": "leaders-empty: at most 0.1% pixels differ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "visual-diff",
+                  "projectName": "visual-diff",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "status": "passed",
+                      "duration": 33,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:07.155Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b9fdf615ec65fdc84247-fda657f074f1a73ea982",
+              "file": "visual-diff.spec.ts",
+              "line": 22,
+              "column": 9
+            },
+            {
+              "title": "leaders-loaded: at most 0.1% pixels differ",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "visual-diff",
+                  "projectName": "visual-diff",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "status": "passed",
+                      "duration": 59,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-13T19:13:07.192Z",
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b9fdf615ec65fdc84247-173e14e367b9c14a9461",
+              "file": "visual-diff.spec.ts",
+              "line": 22,
+              "column": 9
             }
           ]
         }
@@ -1564,9 +1791,9 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-12-13T18:51:53.637Z",
-    "duration": 26763.044,
-    "expected": 44,
+    "startTime": "2026-12-13T19:12:40.702Z",
+    "duration": 26563.753,
+    "expected": 50,
     "skipped": 0,
     "unexpected": 0,
     "flaky": 0

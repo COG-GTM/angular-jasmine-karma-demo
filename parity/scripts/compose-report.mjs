@@ -15,6 +15,7 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const baselineLabel = process.env.BASELINE_LABEL ?? 'Baseline: Angular 12 (:4000)';
 const upgradedLabel = process.env.UPGRADED_LABEL ?? 'Upgraded (:4200)';
+const maxDiffPct = Number(process.env.MAX_PIXEL_DIFF_PCT ?? '0.1');
 
 function pad(png, width, height) {
   const out = new PNG({ width, height });
@@ -75,7 +76,9 @@ if (fs.existsSync(resultsPath)) {
       const row = rows.get(key) ?? {};
       for (const t of spec.tests) {
         const last = t.results[t.results.length - 1];
-        row[t.projectName] = last ? (last.status === 'passed' ? (t.results.length > 1 ? 'pass (retried)' : 'pass') : last.status) : 'not run';
+        // visual-diff compares both projects' screenshots, so its result fills both columns.
+        const projects = t.projectName === 'visual-diff' ? ['baseline', 'upgraded'] : [t.projectName];
+        for (const project of projects) row[project] = last ? (last.status === 'passed' ? (t.results.length > 1 ? 'pass (retried)' : 'pass') : last.status) : 'not run';
       }
       rows.set(key, row);
     }
@@ -83,6 +86,7 @@ if (fs.existsSync(resultsPath)) {
   for (const s of results.suites) walk(s, []);
 }
 
+const failed = diffs.filter(d => d.diff === null || d.diff > maxDiffPct);
 const lines = [
   '# Parity report',
   '',
@@ -96,12 +100,18 @@ const lines = [
   '',
   '## Full-page screenshots (baseline left, upgraded right)',
   '',
-  '| Page | Pixel diff | Side by side |',
-  '|---|---|---|',
-  ...diffs.map(d => `| ${d.name} | ${d.diff === null ? 'missing upgraded shot' : d.diff.toFixed(2) + '%'} | ![${d.name}](side-by-side/${d.name}.png) |`),
+  `Fails above ${maxDiffPct}% (\`MAX_PIXEL_DIFF_PCT\`), both in the suite (\`visual-diff\` project) and in this report step.`,
+  '',
+  '| Page | Pixel diff | Result | Side by side |',
+  '|---|---|---|---|',
+  ...diffs.map(d => `| ${d.name} | ${d.diff === null ? 'missing upgraded shot' : d.diff.toFixed(2) + '%'} | ${failed.includes(d) ? 'FAIL' : 'pass'} | ![${d.name}](side-by-side/${d.name}.png) |`),
   '',
   'Brand before/after (original app vs S&P Global rebrand) is in [`brand/`](brand/).',
   '',
 ];
 fs.writeFileSync(path.join(root, 'README.md'), lines.join('\n'));
 console.log(`report written: ${diffs.length} pages, ${rows.size} specs`);
+if (failed.length) {
+  console.error(`visual drift above ${maxDiffPct}%: ${failed.map(d => d.name).join(', ')}`);
+  process.exit(1);
+}
