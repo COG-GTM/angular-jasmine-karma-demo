@@ -1,4 +1,4 @@
-import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { By } from '@angular/platform-browser';
@@ -12,7 +12,7 @@ describe('UsersComponent: testing calling a service from a component.', () => {
    beforeEach(async () => {
       await TestBed.configureTestingModule({
     imports: [UsersComponent],
-    providers: [provideHttpClient(withInterceptorsFromDi())]
+    providers: [provideHttpClient()]
 })
          .compileComponents();
    });
