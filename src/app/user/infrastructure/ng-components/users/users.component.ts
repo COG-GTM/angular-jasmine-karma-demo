@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { EMPTY, Subject } from 'rxjs';
-import { catchError, switchMap } from 'rxjs/operators';
+import { catchError, mergeMap } from 'rxjs/operators';
 import { UsersServices } from '../../../application/UsersServices';
 import { MatButton } from '@angular/material/button';
 
@@ -18,7 +18,7 @@ export class UsersComponent implements OnInit {
 
    readonly users = toSignal<any, any[]>(
       this.loadUsers$.pipe(
-         switchMap(() => this.usersServices.getUsers().pipe(
+         mergeMap(() => this.usersServices.getUsers().pipe(
             catchError(error => { console.error(error); return EMPTY; })
          ))
       ),
