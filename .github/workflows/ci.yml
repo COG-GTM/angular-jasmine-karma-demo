@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+env:
+  NG_CLI_ANALYTICS: 'false'
+  REBRAND_SHA: 3c564408b05b492f6f9f51561addadffe640a37b
+
+jobs:
+  build-and-unit-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx ng build
+      - run: npx ng test --no-watch --browsers=ChromeHeadlessCI
+
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # Baseline: the Angular 12 rebrand commit, served on :4000 with Node 14
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 14
+      - name: Serve baseline (Angular 12) on :4000
+        run: |
+          git worktree add ../baseline "$REBRAND_SHA"
+          cd ../baseline
+          npm install --no-audit --no-fund
+          nohup npx ng serve --port 4000 > ../baseline.log 2>&1 &
+
+      # Upgraded: this branch, served on :4200 with Node 20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Serve upgraded (Angular 21) on :4200
+        run: |
+          npm ci
+          nohup npx ng serve --port 4200 > ../upgraded.log 2>&1 &
+
+      - name: Install Playwright
+        working-directory: parity
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+
+      - name: Wait for both apps
+        run: |
+          for port in 4000 4200; do
+            for i in $(seq 1 120); do
+              curl -sf -H "Accept: text/html" "http://localhost:$port/shop" > /dev/null && break
+              sleep 2
+            done
+            curl -sf -H "Accept: text/html" "http://localhost:$port/shop" > /dev/null || { cat ../baseline.log ../upgraded.log; exit 1; }
+          done
+
+      - name: Parity suite (baseline vs upgraded)
+        working-directory: parity
+        run: npm test
+
+      - name: Compose parity report
+        if: always()
+        working-directory: parity
+        env:
+          UPGRADED_LABEL: 'Upgraded: Angular 21 (:4200)'
+        run: npm run report
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: parity-report
+          path: |
+            parity/report
+            parity/test-results
