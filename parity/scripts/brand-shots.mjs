@@ -1,8 +1,9 @@
 // Usage: node scripts/brand-shots.mjs <before|after> [baseUrl]
+import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
 const [label = 'after', baseUrl = 'http://localhost:4200'] = process.argv.slice(2);
-const out = new URL('../report/brand/', import.meta.url).pathname;
+const out = fileURLToPath(new URL('../report/brand/', import.meta.url));
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });

@@ -5,9 +5,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
+import { fileURLToPath } from 'node:url';
 import { chromium } from '@playwright/test';
 
-const root = new URL('../report/', import.meta.url).pathname;
+const root = fileURLToPath(new URL('../report/', import.meta.url));
 const shots = path.join(root, 'shots');
 const outDir = path.join(root, 'side-by-side');
 fs.mkdirSync(outDir, { recursive: true });
