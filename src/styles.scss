@@ -63,7 +63,7 @@ a:hover { color: var(--sp-red); }
   border: 0;
   cursor: pointer;
 }
-.mat-mdc-raised-button { height: 44px !important; letter-spacing: normal; }
+.mat-mdc-raised-button { height: 44px !important; font-size: 16px !important; font-weight: 700 !important; letter-spacing: normal !important; }
 .mat-mdc-raised-button[disabled] { background: var(--sp-muted) !important; }
 .sp-btn:hover, .mat-mdc-raised-button:not([disabled]):hover { background: var(--sp-red-dark) !important; color: #fff !important; }
 
