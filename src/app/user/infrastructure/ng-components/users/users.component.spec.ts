@@ -33,31 +33,31 @@ describe('UsersComponent: testing calling a service from a component.', () => {
       Here we could also test the data structure thar we receibe from backend; for this test
       I've only added a string, but I could add objects with more fields.
        */
-      const users = ['foo', 'bar', 'mario'];
+      const users = [{name: 'foo'}, {name: 'bar'}, {name: 'mario'}];
       /* params:
       1 service to spy
       2 method to replace with the spy */
-      spyOn(component.usersServices, 'getUsers').and.returnValue(of({users: users}));
+      spyOn(component.usersServices, 'getUsers').and.returnValue(of(users));
       
       // 2º act: call the service
       component.getUsers();
 
-       //3º assert: we expect to receibe an object with an array of users
-      expect(component.users).toEqual({users});
+       //3º assert: we expect to receive the array of users
+      expect(component.users).toEqual(users);
    });
 
    it('getUsers() should handle empty user list', () => {
-      const users = [];
-      spyOn(component.usersServices, 'getUsers').and.returnValue(of({users: users}));
+      const users: {name: string}[] = [];
+      spyOn(component.usersServices, 'getUsers').and.returnValue(of(users));
       
       component.getUsers();
-      expect(component.users).toEqual({users});
+      expect(component.users).toEqual(users);
    });
 
    it('getUsers() should log to console when called', () => {
       spyOn(console, 'info');
       const users = ['foo', 'bar'];
-      spyOn(component.usersServices, 'getUsers').and.returnValue(of({users: users}));
+      spyOn(component.usersServices, 'getUsers').and.returnValue(of(users));
       
       component.getUsers();
       expect(console.info).toHaveBeenCalledWith('getUsers');
@@ -87,7 +87,7 @@ describe('UsersComponent: testing calling a service from a component.', () => {
 
    it('should render user list when users are loaded', () => {
       const users = [{name: 'User1'}, {name: 'User2'}];
-      spyOn(component.usersServices, 'getUsers').and.returnValue(of({users: users}));
+      spyOn(component.usersServices, 'getUsers').and.returnValue(of(users));
       
       component.getUsers();
       fixture.detectChanges();
