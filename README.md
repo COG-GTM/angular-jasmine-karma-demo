@@ -115,7 +115,7 @@ To help a test suite DRY up any duplicated setup and teardown code, Jasmine prov
 ### Testing form validation
 You can see an example at **add-item.component.spec.ts**
 
-### Testing sharing data from parent to child (using @Input)
+### Testing sharing data from parent to child (using signal `input()`)
 You can see an example at **item-detail.component.spec.ts**
 
 ### Testing calling a service from a component

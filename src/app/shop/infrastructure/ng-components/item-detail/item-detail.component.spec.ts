@@ -2,7 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Item } from '../../../domain/item.model';
 import { ItemDetailComponent } from './item-detail.component';
 
-describe('ItemDetailComponent: testing @Input from parent', () => {
+describe('ItemDetailComponent: testing signal input() from parent', () => {
    let component: ItemDetailComponent;
    let fixture: ComponentFixture<ItemDetailComponent>;
    let itemInput: Item;
@@ -30,15 +30,15 @@ describe('ItemDetailComponent: testing @Input from parent', () => {
       expect(component).toBeTruthy();
    });
 
-   it('should get the name param value from @Input', () => {
+   it('should get the name param value from signal input()', () => {
       expect(component.item()!.name).toContain(itemInput.name);
    });
 
-   it('should get the description param value from @Input', () => {
+   it('should get the description param value from signal input()', () => {
       expect(component.item()!.description).toContain(itemInput.description);
    });
 
-   it('should get the price param value from @Input', () => {
+   it('should get the price param value from signal input()', () => {
       expect(component.item()!.price).toContain(itemInput.price);
    });
 

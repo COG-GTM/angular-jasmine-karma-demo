@@ -53,21 +53,21 @@ describe('ItemComponent: testing basic component creation', () => {
       expect(component).toBeTruthy();
    });
 
-   // Test for @Input properties - name
+   // Test for signal input() properties - name
    it('should accept name input', () => {
       fixture.componentRef.setInput('name', 'Test Item');
       fixture.detectChanges();
       expect(component.name()).toEqual('Test Item');
    });
 
-   // Test for @Input properties - description
+   // Test for signal input() properties - description
    it('should accept description input', () => {
       fixture.componentRef.setInput('description', 'Test Description');
       fixture.detectChanges();
       expect(component.description()).toEqual('Test Description');
    });
 
-   // Test for @Input properties - price
+   // Test for signal input() properties - price
    it('should accept price input', () => {
       fixture.componentRef.setInput('price', '100');
       fixture.detectChanges();
