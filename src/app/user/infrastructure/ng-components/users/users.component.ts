@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { UsersServices } from '../../application/UsersServices';
 
+interface User {
+   name: string;
+}
+
 @Component({
    selector: 'app-users',
    templateUrl: './users.component.html',
@@ -8,7 +12,7 @@ import { UsersServices } from '../../application/UsersServices';
 })
 export class UsersComponent implements OnInit {
 
-   users:any = [];
+   users: User[] = [];
 
    constructor(public usersServices: UsersServices) { }
 
@@ -17,6 +21,6 @@ export class UsersComponent implements OnInit {
 
    getUsers() {
       console.info('getUsers');
-      this.usersServices.getUsers().subscribe(users => {this.users = users});
+      this.usersServices.getUsers().subscribe(users => {this.users = users as User[]});
    }
 }
