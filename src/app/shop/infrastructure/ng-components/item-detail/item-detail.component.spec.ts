@@ -43,13 +43,13 @@ describe('ItemDetailComponent: testing signal input() from parent', () => {
    });
 
    it('should handle null item input', () => {
-      fixture.componentRef.setInput('item', null as any);
+      fixture.componentRef.setInput('item', null);
       fixture.detectChanges();
       expect(component.item()).toBeNull();
    });
 
    it('should handle undefined item input', () => {
-      fixture.componentRef.setInput('item', undefined as any);
+      fixture.componentRef.setInput('item', undefined);
       fixture.detectChanges();
       expect(component.item()).toBeUndefined();
    });

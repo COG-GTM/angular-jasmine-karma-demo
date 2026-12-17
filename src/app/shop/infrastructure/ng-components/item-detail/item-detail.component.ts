@@ -8,5 +8,5 @@ import { Item } from '../../../domain/item.model';
    changeDetection: ChangeDetectionStrategy.Eager
 })
 export class ItemDetailComponent {
-   readonly item = input<Item>();
+   readonly item = input<Item | null>();
 }
