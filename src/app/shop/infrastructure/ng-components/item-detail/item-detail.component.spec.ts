@@ -1,16 +1,16 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { Item } from 'src/app/shop/domain/item.model';
+import { Item } from '../../../domain/item.model';
 import { ItemDetailComponent } from './item-detail.component';
 
-describe('ItemDetailComponent: testing @Input from parent', () => {
+describe('ItemDetailComponent: testing signal input() from parent', () => {
    let component: ItemDetailComponent;
    let fixture: ComponentFixture<ItemDetailComponent>;
    let itemInput: Item;
 
    beforeEach(async () => {
       await TestBed.configureTestingModule({
-         declarations: [ItemDetailComponent]
-      })
+    imports: [ItemDetailComponent]
+})
          .compileComponents();
    });
 
@@ -20,7 +20,7 @@ describe('ItemDetailComponent: testing @Input from parent', () => {
 
       // pretend that it was wired to something that supplied an Item
       itemInput = { 'name': 'foo', 'description': 'bar', 'price': '33' };
-      component.item = itemInput;
+      fixture.componentRef.setInput('item', itemInput);
 
       // trigger initial data binding
       fixture.detectChanges();
@@ -30,37 +30,37 @@ describe('ItemDetailComponent: testing @Input from parent', () => {
       expect(component).toBeTruthy();
    });
 
-   it('should get the name param value from @Input', () => {
-      expect(component.item.name).toContain(itemInput.name);
+   it('should get the name param value from signal input()', () => {
+      expect(component.item()!.name).toContain(itemInput.name);
    });
 
-   it('should get the description param value from @Input', () => {
-      expect(component.item.description).toContain(itemInput.description);
+   it('should get the description param value from signal input()', () => {
+      expect(component.item()!.description).toContain(itemInput.description);
    });
 
-   it('should get the price param value from @Input', () => {
-      expect(component.item.price).toContain(itemInput.price);
+   it('should get the price param value from signal input()', () => {
+      expect(component.item()!.price).toContain(itemInput.price);
    });
 
    it('should handle null item input', () => {
-      component.item = null;
+      fixture.componentRef.setInput('item', null);
       fixture.detectChanges();
-      expect(component.item).toBeNull();
+      expect(component.item()).toBeNull();
    });
 
    it('should handle undefined item input', () => {
-      component.item = undefined;
+      fixture.componentRef.setInput('item', undefined);
       fixture.detectChanges();
-      expect(component.item).toBeUndefined();
+      expect(component.item()).toBeUndefined();
    });
 
    it('should accept item with different values', () => {
       const newItem = { 'name': 'new item', 'description': 'new description', 'price': '99' };
-      component.item = newItem;
+      fixture.componentRef.setInput('item', newItem);
       fixture.detectChanges();
-      expect(component.item.name).toEqual('new item');
-      expect(component.item.description).toEqual('new description');
-      expect(component.item.price).toEqual('99');
+      expect(component.item()!.name).toEqual('new item');
+      expect(component.item()!.description).toEqual('new description');
+      expect(component.item()!.price).toEqual('99');
    });
 
    it('should render item-detail works text', () => {

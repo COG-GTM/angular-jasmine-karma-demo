@@ -1,26 +1,22 @@
-import { Component, OnInit } from '@angular/core';
-import { UsersServices } from '../../application/UsersServices';
-
-interface User {
-   name: string;
-}
+import { Component, ChangeDetectionStrategy, inject, signal } from '@angular/core';
+import { MatButton } from '@angular/material/button';
+import { UsersServices } from '../../../application/UsersServices';
+import { User } from '../../../domain/user.model';
 
 @Component({
    selector: 'app-users',
    templateUrl: './users.component.html',
-   styleUrls: ['./users.component.scss']
+   styleUrls: ['./users.component.scss'],
+   changeDetection: ChangeDetectionStrategy.Eager,
+   imports: [MatButton]
 })
-export class UsersComponent implements OnInit {
+export class UsersComponent {
+   usersServices = inject(UsersServices);
 
-   users: User[] = [];
-
-   constructor(public usersServices: UsersServices) { }
-
-   ngOnInit(): void {
-   }
+   readonly users = signal<User[]>([]);
 
    getUsers() {
       console.info('getUsers');
-      this.usersServices.getUsers().subscribe(users => {this.users = users as User[]});
+      this.usersServices.getUsers().subscribe(users => this.users.set(users));
    }
 }
