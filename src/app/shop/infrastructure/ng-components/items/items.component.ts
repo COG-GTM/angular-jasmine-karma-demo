@@ -1,10 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { Item } from '../../domain/item.model';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Item } from '../../../domain/item.model';
+import { ItemComponent } from '../item/item.component';
 
 @Component({
-  selector: 'app-items',
-  templateUrl: './items.component.html',
-  styleUrls: ['./items.component.scss']
+    selector: 'app-items',
+    templateUrl: './items.component.html',
+    styleUrls: ['./items.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    imports: [ItemComponent]
 })
 export class ItemsComponent implements OnInit {
   items: Item[] = [
